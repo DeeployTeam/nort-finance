@@ -4116,21 +4116,47 @@
 (function () {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var cards = document.querySelectorAll('.benefit, .plan, .testi-card');
-  cards.forEach(function (card) {
+
+  var PROXIMITY = 140; // px beyond the card's own edge where the glow starts fading in
+  var BASE_ALPHA = { benefit: 0.09, plan: 0.08, 'testi-card': 0.065 };
+  var grids = document.querySelectorAll('.benefit-grid, .plans-grid, .testi-grid');
+
+  grids.forEach(function (grid) {
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.benefit, .plan, .testi-card'));
+    if (!cards.length) return;
+    var zone = grid.closest('section') || grid;
     var frame = null;
-    card.addEventListener('pointermove', function (e) {
+
+    function kindOf(card) {
+      if (card.classList.contains('benefit')) return 'benefit';
+      if (card.classList.contains('plan')) return 'plan';
+      return 'testi-card';
+    }
+
+    function update(clientX, clientY) {
+      cards.forEach(function (card) {
+        var rect = card.getBoundingClientRect();
+        var dx = Math.max(rect.left - clientX, 0, clientX - rect.right);
+        var dy = Math.max(rect.top - clientY, 0, clientY - rect.bottom);
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        var proximity = Math.max(0, 1 - dist / PROXIMITY);
+        card.style.setProperty('--spot-alpha', (BASE_ALPHA[kindOf(card)] * proximity).toFixed(4));
+        var x = Math.min(rect.width, Math.max(0, clientX - rect.left));
+        var y = Math.min(rect.height, Math.max(0, clientY - rect.top));
+        card.style.setProperty('--spot-x', x.toFixed(1) + 'px');
+        card.style.setProperty('--spot-y', y.toFixed(1) + 'px');
+      });
+    }
+
+    zone.addEventListener('pointermove', function (e) {
       if (frame) return;
       frame = requestAnimationFrame(function () {
-        var rect = card.getBoundingClientRect();
-        card.style.setProperty('--spot-x', (e.clientX - rect.left).toFixed(1) + 'px');
-        card.style.setProperty('--spot-y', (e.clientY - rect.top).toFixed(1) + 'px');
+        update(e.clientX, e.clientY);
         frame = null;
       });
     });
-    card.addEventListener('pointerleave', function () {
-      card.style.setProperty('--spot-x', '50%');
-      card.style.setProperty('--spot-y', '50%');
+    zone.addEventListener('pointerleave', function () {
+      cards.forEach(function (card) { card.style.setProperty('--spot-alpha', 0); });
     });
   });
 })();
