@@ -1680,7 +1680,10 @@
   }
   @keyframes cta-orbit { to { transform: translate(-70px, 70px) scale(1.08); } }
   .cta-final { position: relative; z-index: 1; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .cta-copy { max-width: 720px; }
   .cta-final h2 { font-size: clamp(30px, 4.6vw, 52px); max-width: 17ch; letter-spacing: -0.035em; }
+  .cta-final .eyebrow { margin-bottom: 14px; }
+  .cta-sub { margin-top: 18px; max-width: 56ch; color: #b8b0a8; font-size: 16px; line-height: 1.7; }
   .cta-final .actions { display: flex; gap: 14px; flex-wrap: wrap; }
   .cta-contact {
     position: relative;
@@ -1697,6 +1700,11 @@
   .cta-contact a:hover { color: #fff; }
   .cta-contact-sep { color: rgba(255,255,255,0.25); }
   @media (prefers-reduced-motion: reduce) { #contato::before { animation: none; } }
+  @media (max-width: 720px) {
+    .cta-final { align-items: flex-start; }
+    .cta-final .actions { width: 100%; }
+    .cta-final .actions .btn { flex: 1 1 190px; justify-content: center; }
+  }
 
   /* ---------- Footer ---------- */
   footer.site {
@@ -2754,9 +2762,13 @@
   <!-- CTA FINAL -->
   <section class="band--dark band" id="contato">
     <div class="wrap cta-final">
-      <h2 data-i18n="cta.h2">Pronto para decidir com dados, não com feeling?</h2>
+      <div class="cta-copy">
+        <p class="eyebrow" data-i18n="cta.eyebrow">Próximo passo</p>
+        <h2 data-i18n="cta.h2">Pronto para decidir com dados, não com feeling?</h2>
+        <p class="cta-sub" data-i18n="cta.sub">Uma conversa objetiva para entender o momento financeiro da sua empresa e indicar o caminho mais adequado.</p>
+      </div>
       <div class="actions">
-        <a class="btn btn--primary" href="mailto:raiany@nort-finance.com.br" data-i18n="hero.btn1">Fale com um especialista</a>
+        <a class="btn btn--primary" href="https://wa.me/5583999193512" target="_blank" rel="noopener" data-i18n="cta.btn1">Agendar uma conversa</a>
         <a class="btn btn--ghost-dark" href="#planos" data-i18n="cta.btn2">Ver planos</a>
       </div>
     </div>
@@ -3335,7 +3347,9 @@
       'faq.a7': 'A Nort transforma dados brutos em análises estruturadas, oferecendo indicadores, projeções e insights que facilitam decisões mais rápidas, precisas e baseadas em dados.',
       'faq.q8': 'Como posso começar a usar a Nort Finance?',
       'faq.a8': 'É simples! Entre em contato conosco, agende uma demonstração e nossa equipe vai guiar você no processo inicial, ajudando a configurar sua plataforma e começar a extrair valor rapidamente.',
-      'cta.h2': 'Pronto para decidir com dados, não com feeling?', 'cta.btn2': 'Ver planos',
+      'cta.eyebrow': 'Próximo passo', 'cta.h2': 'Pronto para decidir com dados, não com feeling?',
+      'cta.sub': 'Uma conversa objetiva para entender o momento financeiro da sua empresa e indicar o caminho mais adequado.',
+      'cta.btn1': 'Agendar uma conversa', 'cta.btn2': 'Ver planos',
       'footer.tagline': 'Inteligência financeira para pequenas e médias empresas — dados, IA e especialistas em um único lugar.',
       'footer.col1.h4': 'Produto', 'footer.col2.h4': 'Empresa', 'footer.link.quemsomos': 'Quem somos', 'footer.link.contato': 'Contato',
       'footer.bottom1': '© 2026 Nort Finance. Todos os direitos reservados.', 'footer.bottom2': 'Inteligência financeira como serviço.',
@@ -3461,7 +3475,9 @@
       'faq.a7': 'Nort transforma datos brutos en análisis estructurados, ofreciendo indicadores, proyecciones e insights que facilitan decisiones más rápidas, precisas y basadas en datos.',
       'faq.q8': '¿Cómo puedo empezar a usar Nort Finance?',
       'faq.a8': '¡Es simple! Contáctanos, agenda una demostración y nuestro equipo te guiará en el proceso inicial, ayudándote a configurar tu plataforma y empezar a extraer valor rápidamente.',
-      'cta.h2': '¿Listo para decidir con datos, no por intuición?', 'cta.btn2': 'Ver planes',
+      'cta.eyebrow': 'Siguiente paso', 'cta.h2': '¿Listo para decidir con datos, no por intuición?',
+      'cta.sub': 'Una conversación objetiva para entender el momento financiero de tu empresa e indicar el camino más adecuado.',
+      'cta.btn1': 'Agendar una conversación', 'cta.btn2': 'Ver planes',
       'footer.tagline': 'Inteligencia financiera para pequeñas y medianas empresas — datos, IA y especialistas en un solo lugar.',
       'footer.col1.h4': 'Producto', 'footer.col2.h4': 'Empresa', 'footer.link.quemsomos': 'Quiénes somos', 'footer.link.contato': 'Contacto',
       'footer.bottom1': '© 2026 Nort Finance. Todos los derechos reservados.', 'footer.bottom2': 'Inteligencia financiera como servicio.',
@@ -3587,7 +3603,9 @@
       'faq.a7': 'Nort turns raw data into structured analysis, offering indicators, projections and insights that enable faster, more accurate, data-driven decisions.',
       'faq.q8': 'How can I start using Nort Finance?',
       'faq.a8': "It's simple! Get in touch, schedule a demo and our team will guide you through the initial setup, helping you configure your platform and start extracting value quickly.",
-      'cta.h2': 'Ready to decide with data, not gut feeling?', 'cta.btn2': 'View plans',
+      'cta.eyebrow': 'Next step', 'cta.h2': 'Ready to decide with data, not gut feeling?',
+      'cta.sub': 'A focused conversation to understand your company’s financial position and recommend the right path forward.',
+      'cta.btn1': 'Schedule a conversation', 'cta.btn2': 'View plans',
       'footer.tagline': 'Financial intelligence for small and mid-sized businesses — data, AI and specialists in one place.',
       'footer.col1.h4': 'Product', 'footer.col2.h4': 'Company', 'footer.link.quemsomos': 'About us', 'footer.link.contato': 'Contact',
       'footer.bottom1': '© 2026 Nort Finance. All rights reserved.', 'footer.bottom2': 'Financial intelligence as a service.',
