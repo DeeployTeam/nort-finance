@@ -1239,10 +1239,14 @@
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
     padding: 26px 22px;
-    background: var(--surface);
+    --spot-x: 50%;
+    --spot-y: 50%;
+    --spot-alpha: 0;
+    background: radial-gradient(320px circle at var(--spot-x) var(--spot-y), rgba(0,202,206,var(--spot-alpha)), transparent 68%), var(--surface);
     transition: transform 0.45s var(--motion-ease), border-color 0.35s ease, box-shadow 0.45s ease, background-color 0.35s ease;
   }
   .benefit:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--gold-500) 42%, var(--line)); box-shadow: var(--shadow); }
+  .benefit:hover { --spot-alpha: 0.09; }
   .benefit .ico { width: 24px; height: 24px; color: var(--gold-500); }
   .benefit h3 { font-size: 16px; margin-top: 16px; }
   .benefit p { font-size: 14px; color: var(--ink-soft); margin-top: 8px; }
@@ -1265,13 +1269,30 @@
     display: flex;
     flex-direction: column;
     transition: transform 0.5s var(--motion-ease), border-color 0.35s ease, box-shadow 0.5s ease, background-color 0.35s ease;
+    --spot-x: 50%;
+    --spot-y: 50%;
+    --spot-alpha: 0;
+    background: radial-gradient(360px circle at var(--spot-x) var(--spot-y), rgba(0,202,206,var(--spot-alpha)), transparent 70%), var(--surface);
   }
-  .plan:hover { transform: translateY(-7px); box-shadow: 0 28px 70px -38px rgba(0,202,206,0.48); }
+  .plan:hover { --spot-alpha: 0.08; transform: translateY(-7px); box-shadow: 0 28px 70px -38px rgba(0,202,206,0.48); }
   .plan--featured {
     border-color: var(--gold-500);
     box-shadow: 0 24px 60px -24px rgba(0, 202, 206, 0.35);
     position: relative;
+    overflow: hidden;
   }
+  .plan--featured::after {
+    content: '';
+    position: absolute;
+    top: -40%; bottom: -40%;
+    left: -32%;
+    width: 18%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+    transform: rotate(18deg) translateX(-220%);
+    pointer-events: none;
+    transition: transform 0.9s var(--motion-ease);
+  }
+  .plan--featured:hover::after { transform: rotate(18deg) translateX(850%); }
   .plan-tag {
     position: absolute;
     top: -13px;
@@ -1341,9 +1362,13 @@
     display: flex;
     flex-direction: column;
     gap: 22px;
+    --spot-x: 50%;
+    --spot-y: 50%;
+    --spot-alpha: 0;
+    background: radial-gradient(360px circle at var(--spot-x) var(--spot-y), rgba(0,202,206,var(--spot-alpha)), transparent 68%), var(--surface);
     transition: transform 0.45s var(--motion-ease), border-color 0.35s ease, box-shadow 0.45s ease, background-color 0.35s ease;
   }
-  .testi-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--gold-500) 34%, var(--line)); box-shadow: var(--shadow); }
+  .testi-card:hover { --spot-alpha: 0.065; transform: translateY(-5px); border-color: color-mix(in srgb, var(--gold-500) 34%, var(--line)); box-shadow: var(--shadow); }
   .testi-quote-mark {
     font-family: 'Sora', sans-serif;
     font-size: 38px;
@@ -1494,10 +1519,32 @@
   @keyframes faq-answer-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 
   /* ---------- Final CTA ---------- */
-  .cta-final { text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
-  .cta-final h2 { font-size: clamp(26px, 3.6vw, 38px); max-width: 18ch; }
+  #contato { position: relative; overflow: hidden; isolation: isolate; }
+  #contato::before {
+    content: '';
+    position: absolute;
+    width: 620px; height: 620px;
+    right: -180px; top: -280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,202,206,0.16), rgba(0,202,206,0.025) 46%, transparent 70%);
+    pointer-events: none;
+    animation: cta-orbit 9s ease-in-out infinite alternate;
+  }
+  #contato::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--turquoise-300), var(--gold-500), transparent);
+    opacity: 0.55;
+  }
+  @keyframes cta-orbit { to { transform: translate(-70px, 70px) scale(1.08); } }
+  .cta-final { position: relative; z-index: 1; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .cta-final h2 { font-size: clamp(30px, 4.6vw, 52px); max-width: 17ch; letter-spacing: -0.035em; }
   .cta-final .actions { display: flex; gap: 14px; flex-wrap: wrap; }
   .cta-contact {
+    position: relative;
+    z-index: 1;
     margin-top: 28px;
     display: flex;
     align-items: center;
@@ -1509,6 +1556,7 @@
   .cta-contact a { text-decoration: none; display: inline-flex; align-items: center; gap: 7px; }
   .cta-contact a:hover { color: #fff; }
   .cta-contact-sep { color: rgba(255,255,255,0.25); }
+  @media (prefers-reduced-motion: reduce) { #contato::before { animation: none; } }
 
   /* ---------- Footer ---------- */
   footer.site {
@@ -2825,6 +2873,30 @@
     requestAnimationFrame(updateScrollUI);
   }, { passive: true });
   updateScrollUI();
+})();
+</script>
+
+<script>
+(function () {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cards = document.querySelectorAll('.benefit, .plan, .testi-card');
+  cards.forEach(function (card) {
+    var frame = null;
+    card.addEventListener('pointermove', function (e) {
+      if (frame) return;
+      frame = requestAnimationFrame(function () {
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty('--spot-x', (e.clientX - rect.left).toFixed(1) + 'px');
+        card.style.setProperty('--spot-y', (e.clientY - rect.top).toFixed(1) + 'px');
+        frame = null;
+      });
+    });
+    card.addEventListener('pointerleave', function () {
+      card.style.setProperty('--spot-x', '50%');
+      card.style.setProperty('--spot-y', '50%');
+    });
+  });
 })();
 </script>
 
