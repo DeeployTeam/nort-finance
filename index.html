@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nort Finance — Inteligência Financeira</title>
+<link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
 <meta name="description" content="Inteligência financeira para pequenas e médias empresas: dados, Nort.IA e especialistas para gerar lucro, caixa e previsibilidade.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Nort Finance">
@@ -643,7 +647,7 @@
   @property --mx { syntax: '<percentage>'; inherits: true; initial-value: 70%; }
   @property --my { syntax: '<percentage>'; inherits: true; initial-value: 15%; }
   .hero {
-    padding: 88px 0 96px;
+    padding: 40px 0 96px;
     position: relative;
     overflow: hidden;
     --mx: 70%;
@@ -816,7 +820,23 @@
   }
   .panel-head .title { font-size: 13px; font-weight: 700; color: #f1ede8; }
   .panel-head .dot-row { display: flex; gap: 6px; }
-  .panel-head .dot-row span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+  .panel-head .dot-row button {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: background var(--dur-micro) var(--motion-ease), width var(--dur-micro) var(--motion-ease);
+  }
+  .panel-head .dot-row button:hover { background: rgba(255, 255, 255, 0.4); }
+  .panel-head .dot-row button.is-active { width: 16px; border-radius: 4px; background: var(--gold-500); }
+  .hero-dash-stage { display: grid; }
+  .hero-dash-stage .dash-view { grid-column: 1; grid-row: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .panel-head .dot-row button { transition: none; }
+  }
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -842,6 +862,26 @@
   }
   .chart-card .lbl { font-size: 11px; color: #9b9289; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 10px; }
   .chart-card svg { display: block; width: 100%; height: 64px; }
+  .chart-plot { position: relative; cursor: crosshair; }
+  .chart-scrub-line { stroke: rgba(175, 237, 239, 0.5); stroke-width: 1; opacity: 0; transition: opacity 0.15s ease; }
+  .chart-scrub-dot { fill: var(--turquoise-300); stroke: var(--navy-900); stroke-width: 1.5; opacity: 0; transition: opacity 0.15s ease; }
+  .chart-scrub-line.is-active, .chart-scrub-dot.is-active { opacity: 1; }
+  .chart-tooltip {
+    position: absolute;
+    transform: translate(-50%, calc(-100% - 10px));
+    background: var(--navy-950);
+    border: 1px solid rgba(0, 202, 206, 0.35);
+    border-radius: 10px;
+    padding: 6px 11px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+    z-index: 2;
+  }
+  .chart-tooltip.is-active { opacity: 1; }
+  .chart-tooltip .day { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.05em; text-transform: uppercase; color: #9b9289; }
+  .chart-tooltip .val { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700; color: var(--turquoise-300); margin-top: 2px; }
   .spark-path {
     fill: none;
     stroke: var(--turquoise-300);
@@ -2445,51 +2485,117 @@
       <div class="panel reveal">
         <div class="panel-head">
           <span class="title" data-i18n="hero.panel.title">Nort Intelligence · Painel Financeiro</span>
-          <span class="dot-row"><span></span><span></span><span></span></span>
-        </div>
-        <div class="kpi-grid">
-          <div class="kpi">
-            <div class="lbl">EBITDA</div>
-            <div class="val mono" data-brl="184320">R$ 184.320</div>
-            <div class="delta up" data-i18n="hero.kpi1.delta">↑ 12,4% vs. mês anterior</div>
-          </div>
-          <div class="kpi">
-            <div class="lbl" data-i18n="hero.kpi2.label">Margem líquida</div>
-            <div class="val mono">18,7%</div>
-            <div class="delta up" data-i18n="hero.kpi2.delta">↑ 2,1 p.p.</div>
-          </div>
-          <div class="kpi">
-            <div class="lbl" data-i18n="hero.kpi3.label">Capital de giro</div>
-            <div class="val mono" data-brl="96150">R$ 96.150</div>
-            <div class="delta down" data-i18n="hero.kpi3.delta">↓ 4,8% — atenção</div>
-          </div>
-          <div class="kpi">
-            <div class="lbl" data-i18n="hero.kpi4.label">Endividamento</div>
-            <div class="val mono">0,34×</div>
-            <div class="delta up" data-i18n="hero.kpi4.delta">Sob controle</div>
-          </div>
-        </div>
-        <div class="chart-card">
-          <div class="lbl" data-i18n="hero.chart.label">Fluxo de caixa projetado · 90 dias</div>
-          <svg viewBox="0 0 320 64" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#afedef" stop-opacity="0.55" />
-                <stop offset="100%" stop-color="#afedef" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <path class="spark-fill" d="M0,46 L20,42 L40,44 L60,34 L80,37 L100,26 L120,30 L140,20 L160,24 L180,16 L200,19 L220,12 L240,15 L260,9 L280,13 L300,6 L320,10 L320,64 L0,64 Z" />
-            <path class="spark-path" d="M0,46 L20,42 L40,44 L60,34 L80,37 L100,26 L120,30 L140,20 L160,24 L180,16 L200,19 L220,12 L240,15 L260,9 L280,13 L300,6 L320,10" />
-          </svg>
-        </div>
-        <div class="ai-note">
-          <span class="ai-avatar" aria-hidden="true">
-            <span class="ai-avatar-float">
-              <img class="ai-avatar-frame" data-frame="open" src="assets/nort-ia/avatar-open.png" width="240" height="240" alt="" decoding="async">
-              <img class="ai-avatar-frame" data-frame="closed" src="assets/nort-ia/avatar-closed.png" width="240" height="240" alt="" decoding="async">
-            </span>
+          <span class="dot-row" id="heroDots" role="tablist" aria-label="Telas do painel">
+            <button type="button" class="is-active" data-hero-dot="visao" role="tab" aria-selected="true" aria-controls="heroView-visao" data-i18n-aria="hero.dash.tab1"></button>
+            <button type="button" data-hero-dot="metas" role="tab" aria-selected="false" aria-controls="heroView-metas" data-i18n-aria="hero.dash.tab2"></button>
+            <button type="button" data-hero-dot="indicadores" role="tab" aria-selected="false" aria-controls="heroView-indicadores" data-i18n-aria="hero.dash.tab3"></button>
           </span>
-          <p data-i18n-html="hero.ai.html"><b>Insight da Nort.IA:</b> capital de giro caiu 3 meses seguidos — recomendamos renegociar prazos com 2 fornecedores-chave antes do próximo ciclo.</p>
+        </div>
+        <div class="hero-dash-stage" id="heroDashStage">
+          <div class="dash-view is-active" data-view="visao" id="heroView-visao" role="tabpanel">
+            <div class="kpi-grid">
+              <div class="kpi">
+                <div class="lbl">EBITDA</div>
+                <div class="val mono" data-brl="184320">R$ 184.320</div>
+                <div class="delta up" data-i18n="hero.kpi1.delta">↑ 12,4% vs. mês anterior</div>
+              </div>
+              <div class="kpi">
+                <div class="lbl" data-i18n="hero.kpi2.label">Margem líquida</div>
+                <div class="val mono">18,7%</div>
+                <div class="delta up" data-i18n="hero.kpi2.delta">↑ 2,1 p.p.</div>
+              </div>
+              <div class="kpi">
+                <div class="lbl" data-i18n="hero.kpi3.label">Capital de giro</div>
+                <div class="val mono" data-brl="96150">R$ 96.150</div>
+                <div class="delta down" data-i18n="hero.kpi3.delta">↓ 4,8% — atenção</div>
+              </div>
+              <div class="kpi">
+                <div class="lbl" data-i18n="hero.kpi4.label">Endividamento</div>
+                <div class="val mono">0,34×</div>
+                <div class="delta up" data-i18n="hero.kpi4.delta">Sob controle</div>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="lbl" data-i18n="hero.chart.label">Fluxo de caixa projetado · 90 dias</div>
+              <span hidden id="chartDayLabel" data-i18n="hero.chart.day">Dia</span>
+              <div class="chart-plot">
+                <svg viewBox="0 0 320 64" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#afedef" stop-opacity="0.55" />
+                      <stop offset="100%" stop-color="#afedef" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path class="spark-fill" d="M0,46 L20,42 L40,44 L60,34 L80,37 L100,26 L120,30 L140,20 L160,24 L180,16 L200,19 L220,12 L240,15 L260,9 L280,13 L300,6 L320,10 L320,64 L0,64 Z" />
+                  <path class="spark-path" d="M0,46 L20,42 L40,44 L60,34 L80,37 L100,26 L120,30 L140,20 L160,24 L180,16 L200,19 L220,12 L240,15 L260,9 L280,13 L300,6 L320,10" />
+                  <line class="chart-scrub-line" x1="0" y1="0" x2="0" y2="64"></line>
+                  <circle class="chart-scrub-dot" r="3" cx="0" cy="0"></circle>
+                </svg>
+                <div class="chart-tooltip" aria-hidden="true"><span class="day"></span><span class="val"></span></div>
+              </div>
+            </div>
+            <div class="ai-note">
+              <span class="ai-avatar" aria-hidden="true">
+                <span class="ai-avatar-float">
+                  <img class="ai-avatar-frame" data-frame="open" src="assets/nort-ia/avatar-open.png" width="240" height="240" alt="" decoding="async">
+                  <img class="ai-avatar-frame" data-frame="closed" src="assets/nort-ia/avatar-closed.png" width="240" height="240" alt="" decoding="async">
+                </span>
+              </span>
+              <p data-i18n-html="hero.ai.html"><b>Insight da Nort.IA:</b> capital de giro caiu 3 meses seguidos — recomendamos renegociar prazos com 2 fornecedores-chave antes do próximo ciclo.</p>
+            </div>
+          </div>
+
+          <div class="dash-view" data-view="metas" id="heroView-metas" role="tabpanel" aria-hidden="true">
+            <div class="chart-card">
+              <div class="lbl" data-i18n="hero.dash.metas.label">Metas do mês</div>
+              <div class="goal">
+                <div class="goal-top"><span class="name" data-i18n="showcase.goal.receita">Meta de receita</span><span class="val mono">78%</span></div>
+                <div class="goal-track"><div class="goal-fill" style="width:78%"></div></div>
+              </div>
+              <div class="goal">
+                <div class="goal-top"><span class="name" data-i18n="showcase.goal.margem">Meta de margem</span><span class="val mono">91%</span></div>
+                <div class="goal-track"><div class="goal-fill" style="width:91%"></div></div>
+              </div>
+              <div class="goal">
+                <div class="goal-top"><span class="name" data-i18n="showcase.goal.reducao">Redução de custos</span><span class="val mono">64%</span></div>
+                <div class="goal-track"><div class="goal-fill" style="width:64%"></div></div>
+              </div>
+            </div>
+            <div class="ai-note">
+              <span class="ai-avatar" aria-hidden="true">
+                <span class="ai-avatar-float">
+                  <img class="ai-avatar-frame" data-frame="open" src="assets/nort-ia/avatar-open.png" width="240" height="240" alt="" decoding="async">
+                  <img class="ai-avatar-frame" data-frame="closed" src="assets/nort-ia/avatar-closed.png" width="240" height="240" alt="" decoding="async">
+                </span>
+              </span>
+              <p data-i18n-html="hero.ai2.html"><b>Insight da Nort.IA:</b> no ritmo atual, a meta de margem deve ser batida 2 semanas antes do previsto.</p>
+            </div>
+          </div>
+
+          <div class="dash-view" data-view="indicadores" id="heroView-indicadores" role="tabpanel" aria-hidden="true">
+            <div class="chart-card">
+              <div class="lbl" data-i18n="hero.dash.indicadores.label">Indicadores de saúde financeira</div>
+              <div class="gauge-row">
+                <div class="gauge-item">
+                  <div class="gauge" style="--pct:66;"></div>
+                  <div class="gtext"><b>0,34×</b><span data-i18n="hero.kpi4.label">Endividamento</span></div>
+                </div>
+                <div class="gauge-item">
+                  <div class="gauge" style="--pct:80;"></div>
+                  <div class="gtext"><b>1,8×</b><span data-i18n="showcase.liquidez">Liquidez corrente</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="ai-note">
+              <span class="ai-avatar" aria-hidden="true">
+                <span class="ai-avatar-float">
+                  <img class="ai-avatar-frame" data-frame="open" src="assets/nort-ia/avatar-open.png" width="240" height="240" alt="" decoding="async">
+                  <img class="ai-avatar-frame" data-frame="closed" src="assets/nort-ia/avatar-closed.png" width="240" height="240" alt="" decoding="async">
+                </span>
+              </span>
+              <p data-i18n-html="hero.ai3.html"><b>Insight da Nort.IA:</b> liquidez subiu pelo 2º mês seguido — boa margem para negociar prazos melhores com fornecedores.</p>
+            </div>
+          </div>
         </div>
         <p class="panel-note" data-i18n="panel.note">*dados ilustrativos</p>
       </div>
@@ -2541,6 +2647,146 @@
 
     wrapWords();
     document.addEventListener('nort:languagechange', wrapWords);
+  })();
+  </script>
+
+  <script>
+  (function () {
+    var CHART_DAYS = [0, 6, 11, 17, 23, 28, 34, 39, 45, 51, 56, 62, 68, 73, 79, 84, 90];
+    var CHART_VALS = [58000, 67000, 63000, 85000, 78000, 103000, 94000, 117000, 108000, 125000, 119000, 135000, 128000, 141000, 132000, 148000, 139000];
+    var CHART_YS = [46, 42, 44, 34, 37, 26, 30, 20, 24, 16, 19, 12, 15, 9, 13, 6, 10];
+
+    document.querySelectorAll('.chart-plot').forEach(function (plot) {
+      var svg = plot.querySelector('svg');
+      var line = plot.querySelector('.chart-scrub-line');
+      var dot = plot.querySelector('.chart-scrub-dot');
+      var tip = plot.querySelector('.chart-tooltip');
+      var tipDay = tip && tip.querySelector('.day');
+      var tipVal = tip && tip.querySelector('.val');
+      var dayLabelEl = document.getElementById('chartDayLabel');
+      if (!svg || !line || !dot || !tip) return;
+
+      function show(clientX) {
+        var rect = svg.getBoundingClientRect();
+        if (!rect.width) return;
+        var relX = (clientX - rect.left) / rect.width * 320;
+        var idx = Math.max(0, Math.min(CHART_DAYS.length - 1, Math.round(relX / 20)));
+        var x = idx * 20;
+        var y = CHART_YS[idx];
+        line.setAttribute('x1', x); line.setAttribute('x2', x);
+        line.classList.add('is-active');
+        dot.setAttribute('cx', x); dot.setAttribute('cy', y);
+        dot.classList.add('is-active');
+        tip.style.left = (x / 320 * 100) + '%';
+        tip.style.top = (y / 64 * 100) + '%';
+        var dayLabel = dayLabelEl ? dayLabelEl.textContent.trim() : 'Dia';
+        var value = CHART_VALS[idx];
+        if (window.NortI18N) {
+          value = window.NortI18N.formatMoney(CHART_VALS[idx], window.NortI18N.state.currency, window.NortI18N.state.lang);
+        } else {
+          value = 'R$ ' + CHART_VALS[idx].toLocaleString('pt-BR');
+        }
+        if (tipDay) tipDay.textContent = dayLabel + ' ' + CHART_DAYS[idx];
+        if (tipVal) tipVal.textContent = value;
+        tip.classList.add('is-active');
+      }
+      function hide() {
+        line.classList.remove('is-active');
+        dot.classList.remove('is-active');
+        tip.classList.remove('is-active');
+      }
+
+      plot.addEventListener('pointermove', function (e) { show(e.clientX); });
+      plot.addEventListener('pointerleave', hide);
+    });
+  })();
+  </script>
+
+  <script>
+  (function () {
+    var stage = document.getElementById('heroDashStage');
+    var dotsWrap = document.getElementById('heroDots');
+    if (!stage || !dotsWrap) return;
+    var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll('button'));
+    var views = Array.prototype.slice.call(stage.querySelectorAll('.dash-view'));
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var panel = stage.closest('.panel');
+    var heroEl = panel ? panel.closest('.hero') : null;
+    var idx = 0;
+    var timer = null;
+    var hovered = false;
+    var scrollDriven = false;
+
+    function activate(i) {
+      idx = i;
+      dots.forEach(function (d, di) {
+        d.classList.toggle('is-active', di === i);
+        d.setAttribute('aria-selected', di === i ? 'true' : 'false');
+      });
+      var activeView = null;
+      views.forEach(function (v, vi) {
+        var match = vi === i;
+        v.classList.toggle('is-active', match);
+        v.setAttribute('aria-hidden', match ? 'false' : 'true');
+        if (match) activeView = v;
+      });
+      if (window.NortAnim && activeView) window.NortAnim.animateScope(activeView);
+    }
+
+    function stopTimer() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+    function startTimer() {
+      if (reduce || hovered || scrollDriven) return;
+      stopTimer();
+      timer = setInterval(function () { activate((idx + 1) % views.length); }, 4000);
+    }
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () {
+        scrollDriven = true;
+        stopTimer();
+        activate(i);
+      });
+    });
+
+    if (panel) {
+      panel.addEventListener('mouseenter', function () { hovered = true; stopTimer(); });
+      panel.addEventListener('mouseleave', function () { hovered = false; startTimer(); });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) startTimer(); else stopTimer();
+        });
+      }, { threshold: 0.4 });
+      io.observe(stage);
+    } else {
+      startTimer();
+    }
+
+    if (heroEl && !reduce) {
+      var scrollTicking = false;
+      function syncScroll() {
+        scrollTicking = false;
+        var rect = heroEl.getBoundingClientRect();
+        var travel = heroEl.offsetHeight - window.innerHeight;
+        if (travel <= 40) return;
+        var progress = Math.min(1, Math.max(0, -rect.top / travel));
+        var nextIdx = Math.min(views.length - 1, Math.floor(progress * views.length));
+        if (progress > 0.01) scrollDriven = true;
+        if (nextIdx !== idx && scrollDriven) {
+          stopTimer();
+          activate(nextIdx);
+        }
+      }
+      window.addEventListener('scroll', function () {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(syncScroll);
+      }, { passive: true });
+    }
   })();
   </script>
 
@@ -3997,8 +4243,11 @@
       'hero.panel.title': 'Nort Intelligence · Painel Financeiro',
       'hero.kpi1.delta': '↑ 12,4% vs. mês anterior', 'hero.kpi2.label': 'Margem líquida', 'hero.kpi2.delta': '↑ 2,1 p.p.',
       'hero.kpi3.label': 'Capital de giro', 'hero.kpi3.delta': '↓ 4,8% — atenção', 'hero.kpi4.label': 'Endividamento', 'hero.kpi4.delta': 'Sob controle',
-      'hero.chart.label': 'Fluxo de caixa projetado · 90 dias',
+      'hero.chart.label': 'Fluxo de caixa projetado · 90 dias', 'hero.chart.day': 'Dia',
       'hero.ai.html': '<b>Insight da Nort.IA:</b> capital de giro caiu 3 meses seguidos — recomendamos renegociar prazos com 2 fornecedores-chave antes do próximo ciclo.',
+      'hero.dash.tab1': 'Visão geral', 'hero.dash.tab2': 'Metas do mês', 'hero.dash.tab3': 'Indicadores', 'hero.dash.metas.label': 'Metas do mês', 'hero.dash.indicadores.label': 'Indicadores de saúde financeira',
+      'hero.ai2.html': '<b>Insight da Nort.IA:</b> no ritmo atual, a meta de margem deve ser batida 2 semanas antes do previsto.',
+      'hero.ai3.html': '<b>Insight da Nort.IA:</b> liquidez subiu pelo 2º mês seguido — boa margem para negociar prazos melhores com fornecedores.',
       'panel.note': '*dados ilustrativos',
       'problem.eyebrow': 'O problema', 'problem.h2': 'Decisões financeiras tomadas no feeling custam caro.',
       'problem.p1': 'Enquanto grandes empresas têm CFOs, analistas e ferramentas sofisticadas, milhares de PMEs administram o caixa "de cabeça" — e só percebem o problema quando ele já virou crise.',
@@ -4126,8 +4375,11 @@
       'hero.panel.title': 'Nort Intelligence · Panel Financiero',
       'hero.kpi1.delta': '↑ 12,4% vs. mes anterior', 'hero.kpi2.label': 'Margen neto', 'hero.kpi2.delta': '↑ 2,1 p.p.',
       'hero.kpi3.label': 'Capital de trabajo', 'hero.kpi3.delta': '↓ 4,8% — atención', 'hero.kpi4.label': 'Endeudamiento', 'hero.kpi4.delta': 'Bajo control',
-      'hero.chart.label': 'Flujo de caja proyectado · 90 días',
+      'hero.chart.label': 'Flujo de caja proyectado · 90 días', 'hero.chart.day': 'Día',
       'hero.ai.html': '<b>Insight de la Nort.IA:</b> el capital de trabajo cayó 3 meses seguidos — recomendamos renegociar plazos con 2 proveedores clave antes del próximo ciclo.',
+      'hero.dash.tab1': 'Visión general', 'hero.dash.tab2': 'Metas del mes', 'hero.dash.tab3': 'Indicadores', 'hero.dash.metas.label': 'Metas del mes', 'hero.dash.indicadores.label': 'Indicadores de salud financiera',
+      'hero.ai2.html': '<b>Insight de la Nort.IA:</b> al ritmo actual, la meta de margen se alcanzará 2 semanas antes de lo previsto.',
+      'hero.ai3.html': '<b>Insight de la Nort.IA:</b> la liquidez subió por 2º mes consecutivo — buen margen para negociar mejores plazos con proveedores.',
       'panel.note': '*datos ilustrativos',
       'problem.eyebrow': 'El problema', 'problem.h2': 'Las decisiones financieras tomadas por intuición salen caras.',
       'problem.p1': 'Mientras las grandes empresas tienen CFOs, analistas y herramientas sofisticadas, miles de pymes administran la caja "de memoria" — y solo notan el problema cuando ya se convirtió en crisis.',
@@ -4255,8 +4507,11 @@
       'hero.panel.title': 'Nort Intelligence · Financial Panel',
       'hero.kpi1.delta': '↑ 12.4% vs. last month', 'hero.kpi2.label': 'Net margin', 'hero.kpi2.delta': '↑ 2.1 pp',
       'hero.kpi3.label': 'Working capital', 'hero.kpi3.delta': '↓ 4.8% — attention', 'hero.kpi4.label': 'Debt ratio', 'hero.kpi4.delta': 'Under control',
-      'hero.chart.label': 'Projected cash flow · 90 days',
+      'hero.chart.label': 'Projected cash flow · 90 days', 'hero.chart.day': 'Day',
       'hero.ai.html': '<b>Nort.IA insight:</b> working capital has dropped for 3 straight months — we recommend renegotiating terms with 2 key suppliers before the next cycle.',
+      'hero.dash.tab1': 'Overview', 'hero.dash.tab2': 'This month\'s goals', 'hero.dash.tab3': 'Indicators', 'hero.dash.metas.label': 'This month\'s goals', 'hero.dash.indicadores.label': 'Financial health indicators',
+      'hero.ai2.html': "<b>Nort.IA insight:</b> at the current pace, the margin goal should be hit 2 weeks ahead of schedule.",
+      'hero.ai3.html': "<b>Nort.IA insight:</b> liquidity rose for the 2nd month in a row — good room to negotiate better terms with suppliers.",
       'panel.note': '*illustrative data',
       'problem.eyebrow': 'The problem', 'problem.h2': 'Financial decisions made on gut feeling are expensive.',
       'problem.p1': 'While large companies have CFOs, analysts and sophisticated tools, thousands of SMBs manage cash flow "by memory" — and only notice the problem once it has become a crisis.',
