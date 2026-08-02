@@ -1435,17 +1435,20 @@
   .plan--featured:hover::after { transform: rotate(18deg) translateX(850%); }
   .plan-tag {
     position: absolute;
-    top: -13px;
-    left: 26px;
+    top: 22px;
+    right: 22px;
+    left: auto;
+    z-index: 2;
     background: var(--gold-500);
     color: var(--navy-950);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    padding: 4px 10px;
+    padding: 5px 11px;
     border-radius: 999px;
     font-family: 'IBM Plex Mono', monospace;
+    box-shadow: 0 8px 22px -14px rgba(0, 202, 206, 0.75);
   }
   .plan h3 { font-size: 19px; }
   .plan-icon {
@@ -1592,14 +1595,15 @@
   /* ---------- Social icons ---------- */
   .social-row { display: flex; gap: 10px; margin-top: 18px; }
   .social-row a {
-    width: 36px; height: 36px; border-radius: 50%;
+    width: 40px; height: 40px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    border: 1px solid rgba(255,255,255,0.18);
-    color: #92a5c2;
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #c5bdb5;
+    background: rgba(255,255,255,0.025);
     transition: transform 0.4s var(--motion-ease), color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
   }
-  .social-row a:hover { color: var(--gold-300); border-color: var(--gold-500); background: rgba(0,202,206,0.08); transform: translateY(-3px) rotate(-2deg); }
-  .social-row svg { width: 16px; height: 16px; }
+  .social-row a:hover { color: var(--gold-300); border-color: var(--gold-500); background: rgba(0,202,206,0.1); transform: translateY(-3px); }
+  .social-row svg { width: 18px; height: 18px; }
 
   /* ---------- Use cases ---------- */
   .case-grid {
