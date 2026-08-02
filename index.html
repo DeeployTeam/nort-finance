@@ -172,6 +172,7 @@
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
 
@@ -187,10 +188,10 @@
     line-height: 1.15;
     margin: 0;
     text-wrap: balance;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.018em;
   }
 
-  p { margin: 0; }
+  p { margin: 0; text-wrap: pretty; }
   a { color: inherit; }
   ul { margin: 0; padding: 0; list-style: none; }
 
@@ -217,13 +218,13 @@
   .eyebrow {
     font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 12.5px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--gold-500);
     font-weight: 600;
   }
 
-  .band { padding: 116px 0; }
+  .band { padding: clamp(88px, 8vw, 128px) 0; }
   .band--tight { padding: 80px 0; }
   @media (max-width: 720px) {
     .band { padding: 64px 0; }
@@ -672,9 +673,10 @@
     .hero-grid { grid-template-columns: 1fr; }
   }
   .hero h1 {
-    font-size: clamp(34px, 4.6vw, 54px);
-    max-width: 15ch;
-    letter-spacing: -0.025em;
+    font-size: clamp(36px, 4.8vw, 58px);
+    line-height: 1.06;
+    max-width: 14.5ch;
+    letter-spacing: -0.04em;
   }
   .hero h1 em {
     font-style: normal;
@@ -682,9 +684,10 @@
   }
   .hero-sub {
     margin-top: 22px;
-    font-size: 18px;
+    font-size: clamp(17px, 1.45vw, 19px);
+    line-height: 1.72;
     color: #cdc5bc;
-    max-width: 46ch;
+    max-width: 48ch;
   }
   .hero-actions {
     margin-top: 34px;
@@ -864,7 +867,7 @@
   .stat p { margin-top: 8px; color: var(--ink-soft); font-size: 14.5px; max-width: 32ch; }
 
   /* ---------- Section headers ---------- */
-  .section-head { max-width: 640px; margin-bottom: 48px; position: relative; }
+  .section-head { max-width: 700px; margin-bottom: clamp(42px, 5vw, 60px); position: relative; }
   .section-head::after {
     content: '';
     display: block;
@@ -877,8 +880,20 @@
     transition: transform 0.9s var(--motion-ease) 0.18s;
   }
   .section-head.is-visible::after { transform: scaleX(1); }
-  .section-head h2 { font-size: clamp(26px, 3.4vw, 36px); margin-top: 10px; }
-  .section-head p { margin-top: 14px; color: var(--ink-soft); font-size: 16.5px; }
+  .section-head h2 {
+    font-size: clamp(30px, 3.4vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    margin-top: 12px;
+    max-width: 22ch;
+  }
+  .section-head p {
+    margin-top: 18px;
+    color: var(--ink-soft);
+    font-size: clamp(16px, 1.3vw, 17.5px);
+    line-height: 1.75;
+    max-width: 62ch;
+  }
   .band--dark .section-head p { color: #b8b0a8; }
 
   /* ---------- Problema ---------- */
