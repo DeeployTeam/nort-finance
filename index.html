@@ -646,6 +646,8 @@
   /* ---------- Hero ---------- */
   @property --mx { syntax: '<percentage>'; inherits: true; initial-value: 70%; }
   @property --my { syntax: '<percentage>'; inherits: true; initial-value: 15%; }
+  @property --amb-x { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+  @property --amb-y { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
   .hero {
     padding: 40px 0 96px;
     position: relative;
@@ -657,19 +659,32 @@
     content: '';
     position: absolute;
     inset: 0;
+    --amb-x: 0%;
+    --amb-y: 0%;
     background:
       radial-gradient(720px 420px at 88% 8%, rgba(0, 202, 206, 0.14), transparent 60%),
       radial-gradient(500px 320px at 10% 90%, rgba(0, 202, 206, 0.08), transparent 65%),
-      radial-gradient(460px 360px at var(--mx) var(--my), rgba(0, 202, 206, 0.16), transparent 62%),
+      radial-gradient(460px 360px at calc(var(--mx) + var(--amb-x)) calc(var(--my) + var(--amb-y)), rgba(0, 202, 206, 0.16), transparent 62%),
       radial-gradient(115% 90% at 28% 26%, transparent 32%, var(--navy-950) 76%),
       radial-gradient(rgba(244, 241, 238, 0.16) 1px, transparent 1.6px);
     background-size: auto, auto, auto, auto, 26px 26px;
     background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
     transition: --mx 0.4s ease-out, --my 0.4s ease-out;
+    animation: hero-breathe-pos 16s ease-in-out infinite, hero-breathe-glow 8s ease-in-out infinite;
     pointer-events: none;
   }
+  @keyframes hero-breathe-pos {
+    0%, 100% { --amb-x: 0%; --amb-y: 0%; }
+    25% { --amb-x: 2.5%; --amb-y: -1.5%; }
+    50% { --amb-x: -1.5%; --amb-y: 2%; }
+    75% { --amb-x: -2.5%; --amb-y: -1%; }
+  }
+  @keyframes hero-breathe-glow {
+    0%, 100% { opacity: 0.88; }
+    50% { opacity: 1; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .hero::before { transition: none; }
+    .hero::before { transition: none; animation: none; }
   }
   .hero-grid {
     position: relative;
