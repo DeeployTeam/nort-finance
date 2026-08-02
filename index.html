@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nort Finance — Inteligência Financeira</title>
-<meta name="description" content="Inteligência financeira para pequenas e médias empresas: dados, IA e especialistas para gerar lucro, caixa e previsibilidade.">
+<meta name="description" content="Inteligência financeira para pequenas e médias empresas: dados, Nort.IA e especialistas para gerar lucro, caixa e previsibilidade.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Nort Finance">
 <meta name="theme-color" content="#141817">
@@ -12,10 +12,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nort Finance">
 <meta property="og:title" content="Nort Finance — Inteligência Financeira">
-<meta property="og:description" content="Dados, IA e especialistas para transformar a gestão financeira da sua empresa.">
+<meta property="og:description" content="Dados, Nort.IA e especialistas para transformar a gestão financeira da sua empresa.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nort Finance — Inteligência Financeira">
-<meta name="twitter:description" content="Dados, IA e especialistas para transformar a gestão financeira da sua empresa.">
+<meta name="twitter:description" content="Dados, Nort.IA e especialistas para transformar a gestão financeira da sua empresa.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -861,15 +861,48 @@
   .ai-note {
     margin-top: 14px;
     display: flex;
-    gap: 10px;
-    align-items: flex-start;
+    gap: 14px;
+    align-items: center;
     background: rgba(0, 202, 206, 0.08);
     border: 1px solid rgba(0, 202, 206, 0.22);
-    border-radius: 16px;
-    padding: 12px 14px;
+    border-radius: 18px;
+    padding: 12px 16px 12px 12px;
   }
-  .ai-note .ico {
-    width: 18px; height: 18px; flex: none; margin-top: 1px;
+  .ai-avatar {
+    width: 92px;
+    height: 92px;
+    flex: none;
+    display: block;
+    cursor: pointer;
+    transition: transform var(--dur-micro) var(--motion-ease);
+  }
+  .ai-note:hover .ai-avatar { transform: scale(1.04); }
+  .ai-avatar-float {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 8px 18px rgba(0, 202, 206, 0.38));
+    animation: ai-avatar-float 5s ease-in-out infinite;
+  }
+  .ai-avatar-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .ai-avatar-frame.is-active { opacity: 1; }
+  @keyframes ai-avatar-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ai-avatar { transition: none; }
+    .ai-avatar-float { animation: none; }
+    .ai-avatar-frame { transition: none; }
   }
   .ai-note p { font-size: 12.5px; color: #dff9f7; line-height: 1.5; }
   .ai-note b { color: #fff; }
@@ -2153,8 +2186,13 @@
           </svg>
         </div>
         <div class="ai-note">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="#00cace"/></svg>
-          <p data-i18n-html="hero.ai.html"><b>Insight da IA:</b> capital de giro caiu 3 meses seguidos — recomendamos renegociar prazos com 2 fornecedores-chave antes do próximo ciclo.</p>
+          <span class="ai-avatar" aria-hidden="true">
+            <span class="ai-avatar-float">
+              <img class="ai-avatar-frame" data-frame="open" src="assets/nort-ia/avatar-open.png" width="240" height="240" alt="" decoding="async">
+              <img class="ai-avatar-frame" data-frame="closed" src="assets/nort-ia/avatar-closed.png" width="240" height="240" alt="" decoding="async">
+            </span>
+          </span>
+          <p data-i18n-html="hero.ai.html"><b>Insight da Nort.IA:</b> capital de giro caiu 3 meses seguidos — recomendamos renegociar prazos com 2 fornecedores-chave antes do próximo ciclo.</p>
         </div>
         <p class="panel-note" data-i18n="panel.note">*dados ilustrativos</p>
       </div>
@@ -2209,6 +2247,40 @@
   })();
   </script>
 
+  <script>
+  (function () {
+    var avatar = document.querySelector('.ai-avatar');
+    if (!avatar) return;
+    var frames = {
+      open: avatar.querySelector('[data-frame="open"]'),
+      closed: avatar.querySelector('[data-frame="closed"]')
+    };
+    if (!frames.open || !frames.closed) return;
+
+    function show(name) {
+      Object.keys(frames).forEach(function (key) {
+        frames[key].classList.toggle('is-active', key === name);
+      });
+    }
+    show('open');
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var pending = [];
+    function clearPending() {
+      pending.forEach(clearTimeout);
+      pending = [];
+    }
+    function blink() {
+      clearPending();
+      show('closed');
+      pending.push(setTimeout(function () { show('open'); }, 220));
+    }
+    avatar.addEventListener('mouseenter', blink);
+    avatar.addEventListener('click', blink);
+  })();
+  </script>
+
   <!-- PROBLEMA -->
   <section class="band" id="problema">
     <div class="wrap">
@@ -2259,7 +2331,7 @@
             <span class="missing-tag">
               <span class="x" data-i18n="problem.tag">ausente</span>
               <span class="compare-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h14M13 6l6 6-6 6"/></svg></span>
-              <span class="tag-solved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="problem.solved5">IA interpreta por você</span></span>
+              <span class="tag-solved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="problem.solved5">Nort.IA interpreta por você</span></span>
             </span>
           </li>
           <li class="missing-item">
@@ -2288,7 +2360,7 @@
         <div class="pillar">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>
           <h3 data-i18n="pillar1.h3">Especialistas financeiros</h3>
-          <p data-i18n="pillar1.p">Profissionais que interpretam os números, validam o diagnóstico da IA e traduzem dados em decisões.</p>
+          <p data-i18n="pillar1.p">Profissionais que interpretam os números, validam o diagnóstico da Nort.IA e traduzem dados em decisões.</p>
         </div>
         <div class="pillar-plus" aria-hidden="true">+</div>
         <div class="pillar">
@@ -2322,7 +2394,7 @@
         </div>
         <div class="process-step">
           <span class="n mono">02</span>
-          <h3 data-i18n="step2.h3">Dashboards &amp; análise por IA</h3>
+          <h3 data-i18n="step2.h3">Dashboards &amp; análise por Nort.IA</h3>
           <p data-i18n="step2.p">Indicadores em tempo real, interpretados por inteligência artificial.</p>
         </div>
         <div class="process-step">
@@ -2346,7 +2418,7 @@
         <div class="reveal">
           <p class="eyebrow" data-i18n="platform.eyebrow">O produto</p>
           <h2 style="color:#fff;" data-i18n="platform.h2">Nort Intelligence: sua central de inteligência financeira.</h2>
-          <p class="ink-soft" style="margin-top:16px;font-size:16.5px;" data-i18n="platform.p">Centraliza dados, gera dashboards em tempo real e usa IA para interpretar indicadores — entregando recomendações estratégicas para quem decide.</p>
+          <p class="ink-soft" style="margin-top:16px;font-size:16.5px;" data-i18n="platform.p">Centraliza dados, gera dashboards em tempo real e usa Nort.IA para interpretar indicadores — entregando recomendações estratégicas para quem decide.</p>
           <ul class="feature-list">
             <li>
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5M4 19h16M8 15v-4M13 15V8M18 15v-7"/></svg>
@@ -2354,7 +2426,7 @@
             </li>
             <li>
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
-              <div><h4 data-i18n="feat2.h4">Insights &amp; alertas automáticos</h4><p data-i18n="feat2.p">A IA aponta riscos e oportunidades antes que virem problema.</p></div>
+              <div><h4 data-i18n="feat2.h4">Insights &amp; alertas automáticos</h4><p data-i18n="feat2.p">A Nort.IA aponta riscos e oportunidades antes que virem problema.</p></div>
             </li>
             <li>
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17l6-6 4 4 8-8M21 7v6h-6"/></svg>
@@ -2454,7 +2526,7 @@
                 </svg>
                 <div class="dual-legend">
                   <span><i></i><span data-i18n="showcase.legend.realizado">Realizado</span></span>
-                  <span><i class="dash"></i><span data-i18n="showcase.legend.projetado">Projetado (IA)</span></span>
+                  <span><i class="dash"></i><span data-i18n="showcase.legend.projetado">Projetado (Nort.IA)</span></span>
                 </div>
               </div>
               <div class="kpi-grid" style="grid-template-columns:1fr 1fr;">
@@ -2562,7 +2634,7 @@
 
       <div class="section-head reveal" style="margin-top:64px;margin-bottom:20px;">
         <p class="eyebrow" data-i18n="ai.eyebrow">Inteligência artificial aplicada aos dados</p>
-        <h2 style="color:#fff;" data-i18n="ai.h2">A IA não substitui o gestor. Ela acelera a decisão.</h2>
+        <h2 style="color:#fff;" data-i18n="ai.h2">A Nort.IA não substitui o gestor. Ela acelera a decisão.</h2>
         <p class="ink-soft" data-i18n="ai.p">A cada atualização de dados, a plataforma interpreta os números e traduz em linguagem simples o que merece atenção — o especialista Nort valida e transforma isso em plano de ação.</p>
       </div>
       <div class="ai-feed reveal">
@@ -2622,7 +2694,7 @@
         <div class="benefit">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
           <h3 data-i18n="benefit3.h3">Redução de risco</h3>
-          <p data-i18n="benefit3.p">Alertas de IA identificam quedas de margem e endividamento antes que afetem a operação.</p>
+          <p data-i18n="benefit3.p">Alertas de Nort.IA identificam quedas de margem e endividamento antes que afetem a operação.</p>
         </div>
         <div class="benefit">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5M4 19h16M8 15v-4M13 15V8M18 15v-7"/></svg>
@@ -2632,7 +2704,7 @@
         <div class="benefit">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>
           <h3 data-i18n="benefit5.h3">Especialistas ao seu lado</h3>
-          <p data-i18n="benefit5.p">A IA processa os dados; nossos especialistas ajudam a transformar isso em plano de ação.</p>
+          <p data-i18n="benefit5.p">A Nort.IA processa os dados; nossos especialistas ajudam a transformar isso em plano de ação.</p>
         </div>
         <div class="benefit">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l6-6 4 4 8-8M21 7v6h-6"/></svg>
@@ -2801,11 +2873,11 @@
         </details>
         <details>
           <summary data-i18n="faq.q2">Quais benefícios a Nort traz para minha empresa?</summary>
-          <p class="a" data-i18n="faq.a2">A Nort centraliza suas informações financeiras, automatiza análises, gera dashboards intuitivos e oferece recomendações baseadas em IA, proporcionando mais controle e previsibilidade na gestão do seu negócio.</p>
+          <p class="a" data-i18n="faq.a2">A Nort centraliza suas informações financeiras, automatiza análises, gera dashboards intuitivos e oferece recomendações baseadas em Nort.IA, proporcionando mais controle e previsibilidade na gestão do seu negócio.</p>
         </details>
         <details>
           <summary data-i18n="faq.q3">Como a Nort usa inteligência artificial?</summary>
-          <p class="a" data-i18n="faq.a3">A Nort aplica IA para analisar seus dados, identificar padrões, gerar previsões e sugerir ações, ajudando você a antecipar riscos e oportunidades com mais assertividade.</p>
+          <p class="a" data-i18n="faq.a3">A Nort aplica Nort.IA para analisar seus dados, identificar padrões, gerar previsões e sugerir ações, ajudando você a antecipar riscos e oportunidades com mais assertividade.</p>
         </details>
         <details>
           <summary data-i18n="faq.q4">Quais tipos de empresas se beneficiam da Nort?</summary>
@@ -2862,7 +2934,7 @@
       <a class="foot-brand brand brand--lg" href="#top" style="color:#fff;" aria-label="Nort Finance — início">
         <span class="logotype logotype--on-dark"><span class="ltr ltr-n"></span><span class="ltr ltr-icon"></span><span class="ltr ltr-r"></span><span class="ltr ltr-t"></span></span>
       </a>
-      <p style="margin-top:14px;font-size:13.5px;max-width:34ch;color:#9b9289;" data-i18n="footer.tagline">Inteligência financeira para pequenas e médias empresas — dados, IA e especialistas em um único lugar.</p>
+      <p style="margin-top:14px;font-size:13.5px;max-width:34ch;color:#9b9289;" data-i18n="footer.tagline">Inteligência financeira para pequenas e médias empresas — dados, Nort.IA e especialistas em um único lugar.</p>
       <div class="social-row">
         <a href="#" title="Instagram (em breve)" aria-label="Instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
@@ -3352,7 +3424,7 @@
       'hero.kpi1.delta': '↑ 12,4% vs. mês anterior', 'hero.kpi2.label': 'Margem líquida', 'hero.kpi2.delta': '↑ 2,1 p.p.',
       'hero.kpi3.label': 'Capital de giro', 'hero.kpi3.delta': '↓ 4,8% — atenção', 'hero.kpi4.label': 'Endividamento', 'hero.kpi4.delta': 'Sob controle',
       'hero.chart.label': 'Fluxo de caixa projetado · 90 dias',
-      'hero.ai.html': '<b>Insight da IA:</b> capital de giro caiu 3 meses seguidos — recomendamos renegociar prazos com 2 fornecedores-chave antes do próximo ciclo.',
+      'hero.ai.html': '<b>Insight da Nort.IA:</b> capital de giro caiu 3 meses seguidos — recomendamos renegociar prazos com 2 fornecedores-chave antes do próximo ciclo.',
       'panel.note': '*dados ilustrativos',
       'problem.eyebrow': 'O problema', 'problem.h2': 'Decisões financeiras tomadas no feeling custam caro.',
       'problem.p1': 'Enquanto grandes empresas têm CFOs, analistas e ferramentas sofisticadas, milhares de PMEs administram o caixa "de cabeça" — e só percebem o problema quando ele já virou crise.',
@@ -3361,21 +3433,21 @@
       'problem.item1': 'CFO dedicado', 'problem.item2': 'Business Intelligence', 'problem.item3': 'Dashboards financeiros',
       'problem.item4': 'Planejamento financeiro', 'problem.item5': 'Análise de indicadores', 'problem.item6': 'Projeções e forecast', 'problem.tag': 'ausente',
       'problem.solved1': 'CFO as a Service', 'problem.solved2': 'Dashboards em tempo real', 'problem.solved3': 'Painel sempre atualizado',
-      'problem.solved4': 'Forecast contínuo', 'problem.solved5': 'IA interpreta por você', 'problem.solved6': 'Projeções automáticas',
+      'problem.solved4': 'Forecast contínuo', 'problem.solved5': 'Nort.IA interpreta por você', 'problem.solved6': 'Projeções automáticas',
       'solution.eyebrow': 'A solução', 'solution.h2': 'Não somos consultoria. Somos inteligência financeira como serviço.',
       'solution.p': 'A Nort une três pilares que, juntos, substituem a estrutura financeira que só grandes empresas conseguem manter sozinhas.',
-      'pillar1.h3': 'Especialistas financeiros', 'pillar1.p': 'Profissionais que interpretam os números, validam o diagnóstico da IA e traduzem dados em decisões.',
+      'pillar1.h3': 'Especialistas financeiros', 'pillar1.p': 'Profissionais que interpretam os números, validam o diagnóstico da Nort.IA e traduzem dados em decisões.',
       'pillar2.h3': 'Inteligência artificial', 'pillar2.p': 'Modelos que leem seus dados financeiros continuamente e geram alertas, previsões e recomendações.',
       'pillar3.h3': 'Business Intelligence', 'pillar3.p': 'Dashboards e automação que centralizam e organizam seus dados financeiros em tempo real — sem planilhas soltas.',
       'how.eyebrow': 'Como funciona', 'how.h2': 'Da integração dos dados à ação estratégica.', 'how.p': 'Um fluxo contínuo — não um relatório pontual.',
       'step1.h3': 'Integração & organização', 'step1.p': 'Conectamos suas fontes financeiras e organizamos os dados automaticamente.',
-      'step2.h3': 'Dashboards & análise por IA', 'step2.p': 'Indicadores em tempo real, interpretados por inteligência artificial.',
+      'step2.h3': 'Dashboards & análise por Nort.IA', 'step2.p': 'Indicadores em tempo real, interpretados por inteligência artificial.',
       'step3.h3': 'Riscos & oportunidades', 'step3.p': 'Identificamos o que ameaça o caixa e onde há espaço para melhorar margem.',
       'step4.h3': 'Plano & acompanhamento', 'step4.p': 'Um plano de ação estratégico, com acompanhamento contínuo dos resultados.',
       'platform.eyebrow': 'O produto', 'platform.h2': 'Nort Intelligence: sua central de inteligência financeira.',
-      'platform.p': 'Centraliza dados, gera dashboards em tempo real e usa IA para interpretar indicadores — entregando recomendações estratégicas para quem decide.',
+      'platform.p': 'Centraliza dados, gera dashboards em tempo real e usa Nort.IA para interpretar indicadores — entregando recomendações estratégicas para quem decide.',
       'feat1.h4': 'Fluxo de caixa & forecast', 'feat1.p': 'Projeções automáticas com base no histórico e nas metas cadastradas.',
-      'feat2.h4': 'Insights & alertas automáticos', 'feat2.p': 'A IA aponta riscos e oportunidades antes que virem problema.',
+      'feat2.h4': 'Insights & alertas automáticos', 'feat2.p': 'A Nort.IA aponta riscos e oportunidades antes que virem problema.',
       'feat3.h4': 'Rentabilidade, margem & EBITDA', 'feat3.p': 'Indicadores essenciais, sempre atualizados e fáceis de interpretar.',
       'feat4.h4': 'Simulações & metas', 'feat4.p': 'Compare cenários e acompanhe o progresso rumo aos objetivos do negócio.',
       'platform.panel.title': 'Indicadores · últimos 12 meses',
@@ -3385,9 +3457,9 @@
       'benefits.eyebrow': 'Benefícios', 'benefits.h2': 'O que muda na gestão da sua empresa.',
       'benefit1.h3': 'Decisões mais rápidas', 'benefit1.p': 'Indicadores prontos, sem esperar o fechamento do mês para entender o negócio.',
       'benefit2.h3': 'Previsibilidade de caixa', 'benefit2.p': 'Forecast contínuo evita surpresas e apoia decisões de investimento e contratação.',
-      'benefit3.h3': 'Redução de risco', 'benefit3.p': 'Alertas de IA identificam quedas de margem e endividamento antes que afetem a operação.',
+      'benefit3.h3': 'Redução de risco', 'benefit3.p': 'Alertas de Nort.IA identificam quedas de margem e endividamento antes que afetem a operação.',
       'benefit4.h3': 'Dados centralizados', 'benefit4.p': 'Fim das planilhas soltas — um único painel com tudo que importa para a gestão financeira.',
-      'benefit5.h3': 'Especialistas ao seu lado', 'benefit5.p': 'A IA processa os dados; nossos especialistas ajudam a transformar isso em plano de ação.',
+      'benefit5.h3': 'Especialistas ao seu lado', 'benefit5.p': 'A Nort.IA processa os dados; nossos especialistas ajudam a transformar isso em plano de ação.',
       'benefit6.h3': 'Escalabilidade', 'benefit6.p': 'A estrutura financeira acompanha o crescimento da empresa, sem precisar montar um time interno.',
       'plans.eyebrow': 'Planos', 'plans.h2': 'Inteligência financeira no ritmo da sua empresa.',
       'plans.p': 'Comece pela estruturação e evolua para acompanhamento executivo contínuo.',
@@ -3406,9 +3478,9 @@
       'faq.q1': 'O que é a Nort Finance?',
       'faq.a1': 'A Nort Finance é uma plataforma de inteligência financeira que utiliza inteligência artificial e business intelligence para transformar dados em insights estratégicos, ajudando pequenas e médias empresas a tomar decisões mais embasadas.',
       'faq.q2': 'Quais benefícios a Nort traz para minha empresa?',
-      'faq.a2': 'A Nort centraliza suas informações financeiras, automatiza análises, gera dashboards intuitivos e oferece recomendações baseadas em IA, proporcionando mais controle e previsibilidade na gestão do seu negócio.',
+      'faq.a2': 'A Nort centraliza suas informações financeiras, automatiza análises, gera dashboards intuitivos e oferece recomendações baseadas em Nort.IA, proporcionando mais controle e previsibilidade na gestão do seu negócio.',
       'faq.q3': 'Como a Nort usa inteligência artificial?',
-      'faq.a3': 'A Nort aplica IA para analisar seus dados, identificar padrões, gerar previsões e sugerir ações, ajudando você a antecipar riscos e oportunidades com mais assertividade.',
+      'faq.a3': 'A Nort aplica Nort.IA para analisar seus dados, identificar padrões, gerar previsões e sugerir ações, ajudando você a antecipar riscos e oportunidades com mais assertividade.',
       'faq.q4': 'Quais tipos de empresas se beneficiam da Nort?',
       'faq.a4': 'A Nort foi desenvolvida para pequenas e médias empresas de diversos setores, que buscam transformar dados financeiros em decisões estratégicas, com mais eficiência e inteligência.',
       'faq.q5': 'Quais tipos de dados a Nort utiliza?',
@@ -3422,7 +3494,7 @@
       'cta.eyebrow': 'Próximo passo', 'cta.h2': 'Pronto para decidir com dados, não com feeling?',
       'cta.sub': 'Uma conversa objetiva para entender o momento financeiro da sua empresa e indicar o caminho mais adequado.',
       'cta.btn1': 'Agendar uma conversa', 'cta.btn2': 'Ver planos',
-      'footer.tagline': 'Inteligência financeira para pequenas e médias empresas — dados, IA e especialistas em um único lugar.',
+      'footer.tagline': 'Inteligência financeira para pequenas e médias empresas — dados, Nort.IA e especialistas em um único lugar.',
       'footer.col1.h4': 'Produto', 'footer.col2.h4': 'Empresa', 'footer.link.quemsomos': 'Quem somos', 'footer.link.contato': 'Contato',
       'footer.bottom1': '© 2026 Nort Finance. Todos os direitos reservados.', 'footer.bottom2': 'Inteligência financeira como serviço.',
       'showcase.eyebrow': 'A tecnologia por trás da Nort', 'showcase.h2': 'Conheça a Plataforma Nort',
@@ -3432,7 +3504,7 @@
       'showcase.geral.chart.label': 'Comparativos mensais · receita x despesa', 'showcase.legend.receita': 'Receita', 'showcase.legend.despesa': 'Despesa',
       'showcase.geral.kpi1': 'Receita total', 'showcase.geral.kpi2': 'Lucro líquido', 'showcase.geral.kpi4': 'Ticket médio',
       'showcase.caixa.title': 'Fluxo de Caixa · Forecast & Projeções', 'showcase.caixa.chart.label': 'Realizado x projetado · 180 dias',
-      'showcase.legend.realizado': 'Realizado', 'showcase.legend.projetado': 'Projetado (IA)',
+      'showcase.legend.realizado': 'Realizado', 'showcase.legend.projetado': 'Projetado (Nort.IA)',
       'showcase.caixa.kpi2': 'Necessidade de capital', 'showcase.caixa.kpi2.delta': 'em ~45 dias', 'showcase.caixa.kpi3': 'Ciclo de caixa', 'showcase.caixa.kpi4': 'Saldo projetado',
       'showcase.dre.title': 'DRE Gerencial · Evolução do Lucro', 'showcase.dre.sub': 'Mês atual vs. anterior',
       'showcase.dre.col1': 'Linha', 'showcase.dre.col2': 'Mês atual', 'showcase.dre.col3': 'Mês anterior', 'showcase.dre.col4': 'Var.',
@@ -3443,7 +3515,7 @@
       'showcase.indicadores.title': 'Indicadores estratégicos & metas financeiras', 'showcase.indicadores.sub': 'Trimestre atual',
       'showcase.indicadores.goals.label': 'Progresso das metas', 'showcase.goal.receita': 'Meta de receita', 'showcase.goal.margem': 'Meta de margem', 'showcase.goal.reducao': 'Redução de custos',
       'showcase.indicadores.ratios.label': 'Indicadores de liquidez & endividamento', 'showcase.liquidez': 'Liquidez corrente',
-      'ai.eyebrow': 'Inteligência artificial aplicada aos dados', 'ai.h2': 'A IA não substitui o gestor. Ela acelera a decisão.',
+      'ai.eyebrow': 'Inteligência artificial aplicada aos dados', 'ai.h2': 'A Nort.IA não substitui o gestor. Ela acelera a decisão.',
       'ai.p': 'A cada atualização de dados, a plataforma interpreta os números e traduz em linguagem simples o que merece atenção — o especialista Nort valida e transforma isso em plano de ação.',
       'ai.insight1': '"Sua margem operacional apresentou crescimento de 8% em relação ao mês anterior."',
       'ai.insight2': '"O fluxo de caixa projetado indica necessidade de capital adicional em aproximadamente 45 dias."',
@@ -3480,7 +3552,7 @@
       'hero.kpi1.delta': '↑ 12,4% vs. mes anterior', 'hero.kpi2.label': 'Margen neto', 'hero.kpi2.delta': '↑ 2,1 p.p.',
       'hero.kpi3.label': 'Capital de trabajo', 'hero.kpi3.delta': '↓ 4,8% — atención', 'hero.kpi4.label': 'Endeudamiento', 'hero.kpi4.delta': 'Bajo control',
       'hero.chart.label': 'Flujo de caja proyectado · 90 días',
-      'hero.ai.html': '<b>Insight de la IA:</b> el capital de trabajo cayó 3 meses seguidos — recomendamos renegociar plazos con 2 proveedores clave antes del próximo ciclo.',
+      'hero.ai.html': '<b>Insight de la Nort.IA:</b> el capital de trabajo cayó 3 meses seguidos — recomendamos renegociar plazos con 2 proveedores clave antes del próximo ciclo.',
       'panel.note': '*datos ilustrativos',
       'problem.eyebrow': 'El problema', 'problem.h2': 'Las decisiones financieras tomadas por intuición salen caras.',
       'problem.p1': 'Mientras las grandes empresas tienen CFOs, analistas y herramientas sofisticadas, miles de pymes administran la caja "de memoria" — y solo notan el problema cuando ya se convirtió en crisis.',
@@ -3489,21 +3561,21 @@
       'problem.item1': 'CFO dedicado', 'problem.item2': 'Business Intelligence', 'problem.item3': 'Dashboards financieros',
       'problem.item4': 'Planificación financiera', 'problem.item5': 'Análisis de indicadores', 'problem.item6': 'Proyecciones y forecast', 'problem.tag': 'ausente',
       'problem.solved1': 'CFO as a Service', 'problem.solved2': 'Dashboards en tiempo real', 'problem.solved3': 'Panel siempre actualizado',
-      'problem.solved4': 'Forecast continuo', 'problem.solved5': 'La IA interpreta por ti', 'problem.solved6': 'Proyecciones automáticas',
+      'problem.solved4': 'Forecast continuo', 'problem.solved5': 'La Nort.IA interpreta por ti', 'problem.solved6': 'Proyecciones automáticas',
       'solution.eyebrow': 'La solución', 'solution.h2': 'No somos consultoría. Somos inteligencia financiera como servicio.',
       'solution.p': 'Nort une tres pilares que, juntos, sustituyen la estructura financiera que solo las grandes empresas logran mantener por sí solas.',
-      'pillar1.h3': 'Especialistas financieros', 'pillar1.p': 'Profesionales que interpretan los números, validan el diagnóstico de la IA y traducen datos en decisiones.',
+      'pillar1.h3': 'Especialistas financieros', 'pillar1.p': 'Profesionales que interpretan los números, validan el diagnóstico de la Nort.IA y traducen datos en decisiones.',
       'pillar2.h3': 'Inteligencia artificial', 'pillar2.p': 'Modelos que leen tus datos financieros continuamente y generan alertas, previsiones y recomendaciones.',
       'pillar3.h3': 'Business Intelligence', 'pillar3.p': 'Dashboards y automatización que centralizan y organizan tus datos financieros en tiempo real — sin hojas de cálculo sueltas.',
       'how.eyebrow': 'Cómo funciona', 'how.h2': 'De la integración de datos a la acción estratégica.', 'how.p': 'Un flujo continuo — no un informe puntual.',
       'step1.h3': 'Integración & organización', 'step1.p': 'Conectamos tus fuentes financieras y organizamos los datos automáticamente.',
-      'step2.h3': 'Dashboards & análisis por IA', 'step2.p': 'Indicadores en tiempo real, interpretados por inteligencia artificial.',
+      'step2.h3': 'Dashboards & análisis por Nort.IA', 'step2.p': 'Indicadores en tiempo real, interpretados por inteligencia artificial.',
       'step3.h3': 'Riesgos & oportunidades', 'step3.p': 'Identificamos qué amenaza la caja y dónde hay espacio para mejorar el margen.',
       'step4.h3': 'Plan & seguimiento', 'step4.p': 'Un plan de acción estratégico, con seguimiento continuo de los resultados.',
       'platform.eyebrow': 'El producto', 'platform.h2': 'Nort Intelligence: tu central de inteligencia financiera.',
-      'platform.p': 'Centraliza datos, genera dashboards en tiempo real y usa IA para interpretar indicadores — entregando recomendaciones estratégicas a quien decide.',
+      'platform.p': 'Centraliza datos, genera dashboards en tiempo real y usa Nort.IA para interpretar indicadores — entregando recomendaciones estratégicas a quien decide.',
       'feat1.h4': 'Flujo de caja & forecast', 'feat1.p': 'Proyecciones automáticas basadas en el historial y en las metas registradas.',
-      'feat2.h4': 'Insights y alertas automáticas', 'feat2.p': 'La IA señala riesgos y oportunidades antes de que se conviertan en un problema.',
+      'feat2.h4': 'Insights y alertas automáticas', 'feat2.p': 'La Nort.IA señala riesgos y oportunidades antes de que se conviertan en un problema.',
       'feat3.h4': 'Rentabilidad, margen & EBITDA', 'feat3.p': 'Indicadores esenciales, siempre actualizados y fáciles de interpretar.',
       'feat4.h4': 'Simulaciones y metas', 'feat4.p': 'Compara escenarios y sigue el progreso hacia los objetivos del negocio.',
       'platform.panel.title': 'Indicadores · últimos 12 meses',
@@ -3513,9 +3585,9 @@
       'benefits.eyebrow': 'Beneficios', 'benefits.h2': 'Lo que cambia en la gestión de tu empresa.',
       'benefit1.h3': 'Decisiones más rápidas', 'benefit1.p': 'Indicadores listos, sin esperar el cierre del mes para entender el negocio.',
       'benefit2.h3': 'Previsibilidad de caja', 'benefit2.p': 'El forecast continuo evita sorpresas y apoya decisiones de inversión y contratación.',
-      'benefit3.h3': 'Reducción de riesgo', 'benefit3.p': 'Alertas de IA identifican caídas de margen y endeudamiento antes de que afecten la operación.',
+      'benefit3.h3': 'Reducción de riesgo', 'benefit3.p': 'Alertas de Nort.IA identifican caídas de margen y endeudamiento antes de que afecten la operación.',
       'benefit4.h3': 'Datos centralizados', 'benefit4.p': 'Se acabaron las hojas de cálculo sueltas — un único panel con todo lo que importa para la gestión financiera.',
-      'benefit5.h3': 'Especialistas a tu lado', 'benefit5.p': 'La IA procesa los datos; nuestros especialistas ayudan a transformar eso en un plan de acción.',
+      'benefit5.h3': 'Especialistas a tu lado', 'benefit5.p': 'La Nort.IA procesa los datos; nuestros especialistas ayudan a transformar eso en un plan de acción.',
       'benefit6.h3': 'Escalabilidad', 'benefit6.p': 'La estructura financiera acompaña el crecimiento de la empresa, sin necesidad de armar un equipo interno.',
       'plans.eyebrow': 'Planes', 'plans.h2': 'Inteligencia financiera al ritmo de tu empresa.',
       'plans.p': 'Empieza por la estructuración y evoluciona hacia un seguimiento ejecutivo continuo.',
@@ -3534,9 +3606,9 @@
       'faq.q1': '¿Qué es Nort Finance?',
       'faq.a1': 'Nort Finance es una plataforma de inteligencia financiera que utiliza inteligencia artificial y business intelligence para transformar datos en insights estratégicos, ayudando a pequeñas y medianas empresas a tomar decisiones más fundamentadas.',
       'faq.q2': '¿Qué beneficios trae Nort para mi empresa?',
-      'faq.a2': 'Nort centraliza tu información financiera, automatiza análisis, genera dashboards intuitivos y ofrece recomendaciones basadas en IA, brindando más control y previsibilidad en la gestión de tu negocio.',
+      'faq.a2': 'Nort centraliza tu información financiera, automatiza análisis, genera dashboards intuitivos y ofrece recomendaciones basadas en Nort.IA, brindando más control y previsibilidad en la gestión de tu negocio.',
       'faq.q3': '¿Cómo usa Nort la inteligencia artificial?',
-      'faq.a3': 'Nort aplica IA para analizar tus datos, identificar patrones, generar previsiones y sugerir acciones, ayudándote a anticipar riesgos y oportunidades con más asertividad.',
+      'faq.a3': 'Nort aplica Nort.IA para analizar tus datos, identificar patrones, generar previsiones y sugerir acciones, ayudándote a anticipar riesgos y oportunidades con más asertividad.',
       'faq.q4': '¿Qué tipos de empresas se benefician de Nort?',
       'faq.a4': 'Nort fue desarrollada para pequeñas y medianas empresas de diversos sectores, que buscan transformar datos financieros en decisiones estratégicas, con más eficiencia e inteligencia.',
       'faq.q5': '¿Qué tipos de datos utiliza Nort?',
@@ -3550,7 +3622,7 @@
       'cta.eyebrow': 'Siguiente paso', 'cta.h2': '¿Listo para decidir con datos, no por intuición?',
       'cta.sub': 'Una conversación objetiva para entender el momento financiero de tu empresa e indicar el camino más adecuado.',
       'cta.btn1': 'Agendar una conversación', 'cta.btn2': 'Ver planes',
-      'footer.tagline': 'Inteligencia financiera para pequeñas y medianas empresas — datos, IA y especialistas en un solo lugar.',
+      'footer.tagline': 'Inteligencia financiera para pequeñas y medianas empresas — datos, Nort.IA y especialistas en un solo lugar.',
       'footer.col1.h4': 'Producto', 'footer.col2.h4': 'Empresa', 'footer.link.quemsomos': 'Quiénes somos', 'footer.link.contato': 'Contacto',
       'footer.bottom1': '© 2026 Nort Finance. Todos los derechos reservados.', 'footer.bottom2': 'Inteligencia financiera como servicio.',
       'showcase.eyebrow': 'La tecnología detrás de Nort', 'showcase.h2': 'Conoce la Plataforma Nort',
@@ -3560,7 +3632,7 @@
       'showcase.geral.chart.label': 'Comparativos mensuales · ingresos vs. gastos', 'showcase.legend.receita': 'Ingresos', 'showcase.legend.despesa': 'Gastos',
       'showcase.geral.kpi1': 'Ingresos totales', 'showcase.geral.kpi2': 'Utilidad neta', 'showcase.geral.kpi4': 'Ticket promedio',
       'showcase.caixa.title': 'Flujo de Caja · Forecast y Proyecciones', 'showcase.caixa.chart.label': 'Real vs. proyectado · 180 días',
-      'showcase.legend.realizado': 'Real', 'showcase.legend.projetado': 'Proyectado (IA)',
+      'showcase.legend.realizado': 'Real', 'showcase.legend.projetado': 'Proyectado (Nort.IA)',
       'showcase.caixa.kpi2': 'Necesidad de capital', 'showcase.caixa.kpi2.delta': 'en ~45 días', 'showcase.caixa.kpi3': 'Ciclo de caja', 'showcase.caixa.kpi4': 'Saldo proyectado',
       'showcase.dre.title': 'Estado de Resultados · Evolución de la Utilidad', 'showcase.dre.sub': 'Mes actual vs. anterior',
       'showcase.dre.col1': 'Línea', 'showcase.dre.col2': 'Mes actual', 'showcase.dre.col3': 'Mes anterior', 'showcase.dre.col4': 'Var.',
@@ -3571,7 +3643,7 @@
       'showcase.indicadores.title': 'Indicadores estratégicos y metas financieras', 'showcase.indicadores.sub': 'Trimestre actual',
       'showcase.indicadores.goals.label': 'Progreso de las metas', 'showcase.goal.receita': 'Meta de ingresos', 'showcase.goal.margem': 'Meta de margen', 'showcase.goal.reducao': 'Reducción de costos',
       'showcase.indicadores.ratios.label': 'Indicadores de liquidez y endeudamiento', 'showcase.liquidez': 'Liquidez corriente',
-      'ai.eyebrow': 'Inteligencia artificial aplicada a los datos', 'ai.h2': 'La IA no sustituye al gestor. Acelera la decisión.',
+      'ai.eyebrow': 'Inteligencia artificial aplicada a los datos', 'ai.h2': 'La Nort.IA no sustituye al gestor. Acelera la decisión.',
       'ai.p': 'Con cada actualización de datos, la plataforma interpreta los números y traduce en lenguaje simple lo que merece atención — el especialista Nort valida y lo transforma en un plan de acción.',
       'ai.insight1': '"Tu margen operativo tuvo un crecimiento del 8% respecto al mes anterior."',
       'ai.insight2': '"El flujo de caja proyectado indica necesidad de capital adicional en aproximadamente 45 días."',
@@ -3608,7 +3680,7 @@
       'hero.kpi1.delta': '↑ 12.4% vs. last month', 'hero.kpi2.label': 'Net margin', 'hero.kpi2.delta': '↑ 2.1 pp',
       'hero.kpi3.label': 'Working capital', 'hero.kpi3.delta': '↓ 4.8% — attention', 'hero.kpi4.label': 'Debt ratio', 'hero.kpi4.delta': 'Under control',
       'hero.chart.label': 'Projected cash flow · 90 days',
-      'hero.ai.html': '<b>AI insight:</b> working capital has dropped for 3 straight months — we recommend renegotiating terms with 2 key suppliers before the next cycle.',
+      'hero.ai.html': '<b>Nort.IA insight:</b> working capital has dropped for 3 straight months — we recommend renegotiating terms with 2 key suppliers before the next cycle.',
       'panel.note': '*illustrative data',
       'problem.eyebrow': 'The problem', 'problem.h2': 'Financial decisions made on gut feeling are expensive.',
       'problem.p1': 'While large companies have CFOs, analysts and sophisticated tools, thousands of SMBs manage cash flow "by memory" — and only notice the problem once it has become a crisis.',
@@ -3617,21 +3689,21 @@
       'problem.item1': 'Dedicated CFO', 'problem.item2': 'Business Intelligence', 'problem.item3': 'Financial dashboards',
       'problem.item4': 'Financial planning', 'problem.item5': 'Indicator analysis', 'problem.item6': 'Projections & forecasting', 'problem.tag': 'missing',
       'problem.solved1': 'CFO as a Service', 'problem.solved2': 'Real-time dashboards', 'problem.solved3': 'Always-updated panel',
-      'problem.solved4': 'Continuous forecast', 'problem.solved5': 'AI interprets it for you', 'problem.solved6': 'Automatic projections',
+      'problem.solved4': 'Continuous forecast', 'problem.solved5': 'Nort.IA interprets it for you', 'problem.solved6': 'Automatic projections',
       'solution.eyebrow': 'The solution', 'solution.h2': "We're not consulting. We're financial intelligence as a service.",
       'solution.p': "Nort brings together three pillars that, combined, replace the financial structure only large companies can afford to maintain alone.",
-      'pillar1.h3': 'Financial specialists', 'pillar1.p': "Professionals who interpret the numbers, validate the AI's diagnosis and translate data into decisions.",
+      'pillar1.h3': 'Financial specialists', 'pillar1.p': "Professionals who interpret the numbers, validate the Nort.IA's diagnosis and translate data into decisions.",
       'pillar2.h3': 'Artificial intelligence', 'pillar2.p': 'Models that continuously read your financial data and generate alerts, forecasts and recommendations.',
       'pillar3.h3': 'Business Intelligence', 'pillar3.p': 'Dashboards and automation that centralize and organize your financial data in real time — no more loose spreadsheets.',
       'how.eyebrow': 'How it works', 'how.h2': 'From data integration to strategic action.', 'how.p': "A continuous flow — not a one-off report.",
       'step1.h3': 'Integration & organization', 'step1.p': 'We connect your financial sources and organize the data automatically.',
-      'step2.h3': 'Dashboards & AI analysis', 'step2.p': 'Real-time indicators, interpreted by artificial intelligence.',
+      'step2.h3': 'Dashboards & Nort.IA analysis', 'step2.p': 'Real-time indicators, interpreted by artificial intelligence.',
       'step3.h3': 'Risks & opportunities', 'step3.p': "We identify what threatens cash flow and where there's room to improve margin.",
       'step4.h3': 'Plan & follow-up', 'step4.p': 'A strategic action plan, with continuous follow-up on results.',
       'platform.eyebrow': 'The product', 'platform.h2': 'Nort Intelligence: your financial intelligence hub.',
-      'platform.p': 'It centralizes data, generates real-time dashboards and uses AI to interpret indicators — delivering strategic recommendations to decision-makers.',
+      'platform.p': 'It centralizes data, generates real-time dashboards and uses Nort.IA to interpret indicators — delivering strategic recommendations to decision-makers.',
       'feat1.h4': 'Cash flow & forecast', 'feat1.p': 'Automatic projections based on history and registered goals.',
-      'feat2.h4': 'Insights & automatic alerts', 'feat2.p': 'AI flags risks and opportunities before they become a problem.',
+      'feat2.h4': 'Insights & automatic alerts', 'feat2.p': 'Nort.IA flags risks and opportunities before they become a problem.',
       'feat3.h4': 'Profitability, margin & EBITDA', 'feat3.p': 'Essential indicators, always up to date and easy to interpret.',
       'feat4.h4': 'Simulations & goals', 'feat4.p': 'Compare scenarios and track progress toward business goals.',
       'platform.panel.title': 'Indicators · last 12 months',
@@ -3641,9 +3713,9 @@
       'benefits.eyebrow': 'Benefits', 'benefits.h2': 'What changes in how you manage your company.',
       'benefit1.h3': 'Faster decisions', 'benefit1.p': 'Indicators ready to go, without waiting for month-end close to understand the business.',
       'benefit2.h3': 'Cash flow predictability', 'benefit2.p': 'Continuous forecasting avoids surprises and supports investment and hiring decisions.',
-      'benefit3.h3': 'Risk reduction', 'benefit3.p': 'AI alerts identify margin drops and debt exposure before they affect operations.',
+      'benefit3.h3': 'Risk reduction', 'benefit3.p': 'Nort.IA alerts identify margin drops and debt exposure before they affect operations.',
       'benefit4.h3': 'Centralized data', 'benefit4.p': 'No more scattered spreadsheets — a single panel with everything that matters for financial management.',
-      'benefit5.h3': 'Specialists by your side', 'benefit5.p': 'AI processes the data; our specialists help turn that into an action plan.',
+      'benefit5.h3': 'Specialists by your side', 'benefit5.p': 'Nort.IA processes the data; our specialists help turn that into an action plan.',
       'benefit6.h3': 'Scalability', 'benefit6.p': 'The financial structure grows with your company, with no need to build an in-house team.',
       'plans.eyebrow': 'Plans', 'plans.h2': "Financial intelligence at your company's pace.",
       'plans.p': 'Start with structuring and grow into continuous executive-level support.',
@@ -3662,9 +3734,9 @@
       'faq.q1': 'What is Nort Finance?',
       'faq.a1': 'Nort Finance is a financial intelligence platform that uses artificial intelligence and business intelligence to turn data into strategic insights, helping small and medium businesses make better-informed decisions.',
       'faq.q2': 'What benefits does Nort bring to my business?',
-      'faq.a2': 'Nort centralizes your financial information, automates analysis, generates intuitive dashboards and offers AI-driven recommendations, giving you more control and predictability in managing your business.',
+      'faq.a2': 'Nort centralizes your financial information, automates analysis, generates intuitive dashboards and offers Nort.IA-driven recommendations, giving you more control and predictability in managing your business.',
       'faq.q3': 'How does Nort use artificial intelligence?',
-      'faq.a3': 'Nort applies AI to analyze your data, identify patterns, generate forecasts and suggest actions, helping you anticipate risks and opportunities with more confidence.',
+      'faq.a3': 'Nort applies Nort.IA to analyze your data, identify patterns, generate forecasts and suggest actions, helping you anticipate risks and opportunities with more confidence.',
       'faq.q4': 'What types of businesses benefit from Nort?',
       'faq.a4': 'Nort was built for small and medium businesses across different sectors that want to turn financial data into strategic decisions, with more efficiency and intelligence.',
       'faq.q5': 'What types of data does Nort use?',
@@ -3678,7 +3750,7 @@
       'cta.eyebrow': 'Next step', 'cta.h2': 'Ready to decide with data, not gut feeling?',
       'cta.sub': 'A focused conversation to understand your company’s financial position and recommend the right path forward.',
       'cta.btn1': 'Schedule a conversation', 'cta.btn2': 'View plans',
-      'footer.tagline': 'Financial intelligence for small and mid-sized businesses — data, AI and specialists in one place.',
+      'footer.tagline': 'Financial intelligence for small and mid-sized businesses — data, Nort.IA and specialists in one place.',
       'footer.col1.h4': 'Product', 'footer.col2.h4': 'Company', 'footer.link.quemsomos': 'About us', 'footer.link.contato': 'Contact',
       'footer.bottom1': '© 2026 Nort Finance. All rights reserved.', 'footer.bottom2': 'Financial intelligence as a service.',
       'showcase.eyebrow': 'The technology behind Nort', 'showcase.h2': 'Meet the Nort Platform',
@@ -3688,7 +3760,7 @@
       'showcase.geral.chart.label': 'Monthly comparison · revenue vs. expenses', 'showcase.legend.receita': 'Revenue', 'showcase.legend.despesa': 'Expenses',
       'showcase.geral.kpi1': 'Total revenue', 'showcase.geral.kpi2': 'Net profit', 'showcase.geral.kpi4': 'Average ticket',
       'showcase.caixa.title': 'Cash Flow · Forecast & Projections', 'showcase.caixa.chart.label': 'Actual vs. projected · 180 days',
-      'showcase.legend.realizado': 'Actual', 'showcase.legend.projetado': 'Projected (AI)',
+      'showcase.legend.realizado': 'Actual', 'showcase.legend.projetado': 'Projected (Nort.IA)',
       'showcase.caixa.kpi2': 'Capital needed', 'showcase.caixa.kpi2.delta': 'in ~45 days', 'showcase.caixa.kpi3': 'Cash cycle', 'showcase.caixa.kpi4': 'Projected balance',
       'showcase.dre.title': 'Income Statement · Profit Evolution', 'showcase.dre.sub': 'Current vs. prior month',
       'showcase.dre.col1': 'Line item', 'showcase.dre.col2': 'Current month', 'showcase.dre.col3': 'Prior month', 'showcase.dre.col4': 'Var.',
@@ -3699,7 +3771,7 @@
       'showcase.indicadores.title': 'Strategic metrics & financial goals', 'showcase.indicadores.sub': 'Current quarter',
       'showcase.indicadores.goals.label': 'Goal progress', 'showcase.goal.receita': 'Revenue goal', 'showcase.goal.margem': 'Margin goal', 'showcase.goal.reducao': 'Cost reduction',
       'showcase.indicadores.ratios.label': 'Liquidity & debt ratios', 'showcase.liquidez': 'Current ratio',
-      'ai.eyebrow': 'Artificial intelligence applied to data', 'ai.h2': "AI doesn't replace the manager. It speeds up the decision.",
+      'ai.eyebrow': 'Artificial intelligence applied to data', 'ai.h2': "Nort.IA doesn't replace the manager. It speeds up the decision.",
       'ai.p': "With every data update, the platform interprets the numbers and translates into plain language what deserves attention — your Nort specialist validates it and turns it into an action plan.",
       'ai.insight1': '"Your operating margin grew 8% compared to last month."',
       'ai.insight2': '"Projected cash flow indicates a need for additional capital in approximately 45 days."',
