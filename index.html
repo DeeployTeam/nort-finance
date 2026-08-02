@@ -427,8 +427,78 @@
   .nav-links a { text-decoration: none; color: var(--ink-soft); }
   .nav-links a:hover { color: var(--ink); }
   .nav-right { display: flex; align-items: center; gap: 14px; }
+  .mobile-menu-toggle {
+    display: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    flex: none;
+  }
+  .mobile-menu-toggle span,
+  .mobile-menu-toggle::before,
+  .mobile-menu-toggle::after {
+    content: '';
+    position: absolute;
+    width: 14px; height: 1px;
+    background: currentColor;
+    transition: transform 0.45s var(--motion-ease), opacity 0.25s ease;
+  }
+  .mobile-menu-toggle::before { transform: translateY(-4px); }
+  .mobile-menu-toggle::after { transform: translateY(4px); }
+  .mobile-menu-toggle[aria-expanded="true"] span { opacity: 0; }
+  .mobile-menu-toggle[aria-expanded="true"]::before { transform: rotate(45deg); }
+  .mobile-menu-toggle[aria-expanded="true"]::after { transform: rotate(-45deg); }
+
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    inset: 65px 0 0;
+    z-index: 49;
+    background:
+      radial-gradient(500px 320px at 85% 8%, rgba(0,202,206,0.12), transparent 65%),
+      var(--paper);
+    padding: 34px 20px 28px;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: opacity 0.35s ease, visibility 0.45s, clip-path 0.65s var(--motion-ease);
+  }
+  .mobile-nav.is-open { opacity: 1; visibility: visible; clip-path: inset(0); }
+  .mobile-nav-links { display: flex; flex-direction: column; }
+  .mobile-nav-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 2px;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(22px, 7vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: color 0.3s ease, opacity 0.5s var(--motion-ease), transform 0.55s var(--motion-ease);
+  }
+  .mobile-nav-links a::after { content: '↘'; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--gold-500); }
+  .mobile-nav.is-open .mobile-nav-links a { opacity: 1; transform: none; }
+  .mobile-nav.is-open .mobile-nav-links a:nth-child(2) { transition-delay: 45ms; }
+  .mobile-nav.is-open .mobile-nav-links a:nth-child(3) { transition-delay: 90ms; }
+  .mobile-nav.is-open .mobile-nav-links a:nth-child(4) { transition-delay: 135ms; }
+  .mobile-nav.is-open .mobile-nav-links a:nth-child(5) { transition-delay: 180ms; }
+  .mobile-nav .btn { margin-top: 28px; width: 100%; justify-content: center; }
+  body.mobile-menu-open { overflow: hidden; }
   @media (max-width: 860px) {
     .nav-links { display: none; }
+    .mobile-menu-toggle { display: flex; }
+    .mobile-nav { display: block; }
   }
   @media (max-width: 720px) {
     .nav { gap: 10px; }
@@ -444,6 +514,7 @@
     .brand .logotype { font-size: 19px; }
     .switcher-trigger { padding: 6px 8px; font-size: 11.5px; }
     .theme-toggle { width: 32px; height: 32px; }
+    .mobile-menu-toggle { width: 32px; height: 32px; }
   }
 
   /* ---------- Language / currency switchers ---------- */
@@ -1855,10 +1926,22 @@
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12.5A8.5 8.5 0 1 1 11.5 3a7 7 0 0 0 9.5 9.5z"/></svg>
       </button>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menu" data-i18n-aria="nav.menu"><span></span></button>
       <a class="btn btn--ghost-light" href="https://wa.me/5583999193512" target="_blank" rel="noopener" style="padding:10px 18px;font-size:14px;" data-i18n="nav.cta">Solicitar uma demo</a>
     </div>
   </div>
 </header>
+
+<nav class="mobile-nav" id="mobileNav" aria-hidden="true" aria-label="Navegação móvel">
+  <div class="mobile-nav-links">
+    <a href="#beneficios" data-i18n="nav.link.beneficios">Benefícios</a>
+    <a href="#solucao" data-i18n="nav.link.servicos">Serviços</a>
+    <a href="#equipe" data-i18n="nav.link.equipe">Equipe</a>
+    <a href="#planos" data-i18n="nav.link.planos">Planos</a>
+    <a href="#faq" data-i18n="nav.link.faq">FAQ</a>
+  </div>
+  <a class="btn btn--primary" href="https://wa.me/5583999193512" target="_blank" rel="noopener" data-i18n="nav.cta">Solicitar uma demo</a>
+</nav>
 
 <nav class="section-rail" id="sectionRail" aria-label="Progresso da página"></nav>
 
@@ -2902,6 +2985,37 @@
 
 <script>
 (function () {
+  var toggle = document.getElementById('mobileMenuToggle');
+  var menu = document.getElementById('mobileNav');
+  if (!toggle || !menu) return;
+  var firstLink = menu.querySelector('a');
+
+  function setOpen(open, returnFocus) {
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    menu.classList.toggle('is-open', open);
+    document.body.classList.toggle('mobile-menu-open', open);
+    if (open && firstLink) setTimeout(function () { firstLink.focus(); }, 180);
+    if (!open && returnFocus) toggle.focus();
+  }
+
+  toggle.addEventListener('click', function () {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true', false);
+  });
+  menu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () { setOpen(false, false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') setOpen(false, true);
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 860 && toggle.getAttribute('aria-expanded') === 'true') setOpen(false, false);
+  });
+})();
+</script>
+
+<script>
+(function () {
   var btn = document.getElementById('themeToggle');
   if (!btn) return;
   var root = document.documentElement;
@@ -2997,7 +3111,7 @@
     pt: {
       'nav.brand.tag': 'Inteligência Financeira',
       'nav.link.beneficios': 'Benefícios', 'nav.link.servicos': 'Serviços', 'nav.link.equipe': 'Equipe', 'nav.link.planos': 'Planos', 'nav.link.faq': 'FAQ',
-      'nav.cta': 'Solicitar uma demo',
+      'nav.cta': 'Solicitar uma demo', 'nav.menu': 'Abrir menu',
       'hero.h1': 'Saúde financeira é a sobrevivência <em>e o motor da sua empresa</em>',
       'hero.sub': 'Descomplicamos suas finanças, trazendo a visão estratégica necessária para gerar mais lucro, caixa e previsibilidade para seu negócio crescer com solidez.',
       'hero.btn1': 'Fale com um especialista', 'hero.btn2': 'Conhecer a plataforma',
@@ -3123,7 +3237,7 @@
     es: {
       'nav.brand.tag': 'Inteligencia Financiera',
       'nav.link.beneficios': 'Beneficios', 'nav.link.servicos': 'Servicios', 'nav.link.equipe': 'Equipo', 'nav.link.planos': 'Planes', 'nav.link.faq': 'FAQ',
-      'nav.cta': 'Solicitar una demo',
+      'nav.cta': 'Solicitar una demo', 'nav.menu': 'Abrir menú',
       'hero.h1': 'La salud financiera es la supervivencia <em>y el motor de tu empresa</em>',
       'hero.sub': 'Simplificamos tus finanzas, aportando la visión estratégica necesaria para generar más utilidad, caja y previsibilidad para que tu negocio crezca con solidez.',
       'hero.btn1': 'Habla con un especialista', 'hero.btn2': 'Conocer la plataforma',
@@ -3249,7 +3363,7 @@
     en: {
       'nav.brand.tag': 'Financial Intelligence',
       'nav.link.beneficios': 'Benefits', 'nav.link.servicos': 'Services', 'nav.link.equipe': 'Team', 'nav.link.planos': 'Plans', 'nav.link.faq': 'FAQ',
-      'nav.cta': 'Request a demo',
+      'nav.cta': 'Request a demo', 'nav.menu': 'Open menu',
       'hero.h1': 'Financial health is the survival <em>and the engine of your business</em>',
       'hero.sub': 'We simplify your finances, bringing the strategic vision needed to generate more profit, cash and predictability for your business to grow on solid ground.',
       'hero.btn1': 'Talk to a specialist', 'hero.btn2': 'Explore the platform',
@@ -3427,6 +3541,10 @@
     document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
       var key = el.getAttribute('data-i18n-html');
       if (d[key] !== undefined) el.innerHTML = d[key];
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-aria');
+      if (d[key] !== undefined) el.setAttribute('aria-label', d[key]);
     });
     document.querySelectorAll('[data-lang-current]').forEach(function (el) {
       el.textContent = state.lang.toUpperCase();
