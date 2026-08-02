@@ -2617,9 +2617,9 @@
     </div>
 
     <div class="hero-proof reveal">
-      <div><span class="num mono">60%</span><span class="lbl" data-i18n="hero.proof1">das empresas não sobrevivem os primeiros 5 anos de operação</span></div>
-      <div><span class="num mono">19%</span><span class="lbl" data-i18n="hero.proof2">encerram as atividades por falta de capital, lucro ou má gestão de recursos</span></div>
-      <div><span class="num mono">39%</span><span class="lbl" data-i18n="hero.proof3">quebram por não reter caixa e fazer investimentos prejudiciais ao negócio</span></div>
+      <div><span class="num mono" data-count="60" data-suffix="%">60%</span><span class="lbl" data-i18n="hero.proof1">das empresas não sobrevivem os primeiros 5 anos de operação</span></div>
+      <div><span class="num mono" data-count="19" data-suffix="%">19%</span><span class="lbl" data-i18n="hero.proof2">encerram as atividades por falta de capital, lucro ou má gestão de recursos</span></div>
+      <div><span class="num mono" data-count="39" data-suffix="%">39%</span><span class="lbl" data-i18n="hero.proof3">quebram por não reter caixa e fazer investimentos prejudiciais ao negócio</span></div>
     </div>
     <p class="hero-tagline reveal" data-i18n="hero.tagline">Garantimos que a cultura financeira deixe de ser uma barreira e passe a ser o pilar do seu negócio.</p>
     <p class="hero-statement reveal" data-i18n="hero.statement">Se a sua equipe vive presa a planilhas e decide por intuição, você perde dinheiro e arrisca o futuro do seu negócio</p>
@@ -3851,12 +3851,28 @@
       });
     }
 
+    function growNumber(el, duration) {
+      var target = parseFloat(el.getAttribute('data-count'));
+      if (isNaN(target)) return;
+      var suffix = el.getAttribute('data-suffix') || '';
+      var start = null;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min(1, (ts - start) / duration);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
     function animateScope(scope) {
       if (!scope || reduceMotion) return;
       scope.querySelectorAll('svg path[class*="line"]').forEach(function (p) { drawPath(p, 1200); });
       scope.querySelectorAll('.bars .bar').forEach(function (b) { growProp(b, 'height', 700); });
       scope.querySelectorAll('.perf-bar-fill, .goal-fill').forEach(function (b) { growProp(b, 'width', 900); });
       scope.querySelectorAll('.gauge').forEach(function (g) { growGauge(g, 1000); });
+      scope.querySelectorAll('[data-count]').forEach(function (n) { growNumber(n, 1100); });
     }
 
     return { animateScope: animateScope };
