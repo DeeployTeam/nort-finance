@@ -1732,6 +1732,16 @@
   .foot-grid ul { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
   .foot-grid a { display: inline-block; text-decoration: none; font-size: 14px; color: #9b9289; transition: color 0.25s ease, transform 0.35s var(--motion-ease); }
   .foot-grid a:hover { color: #fff; transform: translateX(3px); }
+  .foot-grid .social-row a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c5bdb5;
+  }
+  .foot-grid .social-row a:hover {
+    color: var(--gold-300);
+    transform: translateY(-3px);
+  }
 
   @media (hover: none), (pointer: coarse) {
     .nav-links a::after { display: none; }
