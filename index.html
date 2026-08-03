@@ -181,6 +181,10 @@
     text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
+  @media (hover: hover) and (pointer: fine) {
+    html { cursor: url('assets/brand/favicon-32.png') 16 16, auto; }
+    input, textarea, [contenteditable="true"] { cursor: text; }
+  }
 
   :root {
     --motion-ease: cubic-bezier(.22, 1, .36, 1);
@@ -927,6 +931,7 @@
   }
   .ai-note:hover, .ai-note:focus-within { border-color: rgba(0, 202, 206, 0.4); background: rgba(0, 202, 206, 0.11); }
   .ai-avatar {
+    position: relative;
     width: 92px;
     height: 92px;
     flex: none;
@@ -935,6 +940,28 @@
     transition: transform var(--dur-micro) var(--motion-ease);
   }
   .ai-note:hover .ai-avatar { transform: scale(1.04); }
+  .ai-avatar-charge,
+  .ai-avatar-charge::before,
+  .ai-avatar-charge::after {
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    border: 2px solid var(--turquoise-300);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ai-avatar-charge::before, .ai-avatar-charge::after { content: ''; }
+  .ai-avatar.is-charging .ai-avatar-charge,
+  .ai-avatar.is-charging .ai-avatar-charge::before,
+  .ai-avatar.is-charging .ai-avatar-charge::after {
+    animation: nort-charge-ping 1.1s cubic-bezier(.22, 1, .36, 1) infinite;
+  }
+  .ai-avatar.is-charging .ai-avatar-charge::before { animation-delay: 0.28s; }
+  .ai-avatar.is-charging .ai-avatar-charge::after { animation-delay: 0.56s; }
+  @keyframes nort-charge-ping {
+    0% { opacity: 0.6; transform: scale(0.6); }
+    100% { opacity: 0; transform: scale(1.9); }
+  }
   .ai-avatar-float {
     position: relative;
     display: block;
@@ -969,6 +996,50 @@
     .ai-avatar-float { animation: none; }
     .ai-avatar.is-blinking .ai-avatar-float { animation: none; }
     .ai-avatar-frame { transition: none; }
+    .ai-avatar-charge { display: none; }
+  }
+  .nort-grow-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 299;
+    background: rgba(20, 18, 16, 0.42);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+  .nort-grow-backdrop.is-visible { opacity: 1; }
+  .nort-grow-overlay {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: 200px;
+    height: 200px;
+    z-index: 300;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.3);
+    transition: opacity 0.6s var(--motion-ease), transform 0.7s var(--motion-ease), top 0.7s var(--motion-ease);
+  }
+  .nort-grow-overlay.is-visible {
+    opacity: 1;
+    top: 15%;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .nort-grow-half {
+    position: absolute;
+    inset: 0;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: drop-shadow(0 20px 48px rgba(0, 202, 206, 0.45));
+    transition: transform 0.7s var(--motion-snap);
+  }
+  .nort-grow-half-top { background-image: var(--letter-icon-half-top); transform: translateY(-26px); }
+  .nort-grow-half-bottom { background-image: var(--letter-icon-half-bottom); transform: translateY(26px); }
+  .nort-grow-overlay.is-visible .nort-grow-half-top,
+  .nort-grow-overlay.is-visible .nort-grow-half-bottom { transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .nort-grow-backdrop, .nort-grow-overlay, .nort-grow-half { transition: none; }
   }
   .ai-note p { font-size: 12.5px; color: #dff9f7; line-height: 1.5; }
   .ai-note b { color: #fff; }
@@ -1967,6 +2038,8 @@
     overflow-x: auto;
     padding: 10px 12px 0;
     scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
   }
   .nc-suggestions::-webkit-scrollbar { display: none; }
   .nc-suggestions.is-empty { display: none; }
@@ -2250,16 +2323,17 @@
   }
   .section-rail a {
     position: relative;
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: #888;
-    mix-blend-mode: difference;
-    transition: transform 0.2s ease;
+    width: 14px; height: 14px;
+    background-image: url('assets/brand/favicon-32.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: grayscale(1) opacity(0.5);
+    transition: transform 0.25s var(--motion-ease), filter 0.25s ease;
   }
   .section-rail a.is-active {
-    background: var(--gold-500);
-    mix-blend-mode: normal;
-    transform: scale(1.5);
+    filter: none;
+    transform: scale(1.45);
   }
   .section-rail a::after {
     content: attr(data-label);
@@ -2551,6 +2625,7 @@
             </div>
             <div class="ai-note">
               <span class="ai-avatar" aria-hidden="true">
+                <span class="ai-avatar-charge"></span>
                 <span class="ai-avatar-float">
                   <img class="ai-avatar-frame" data-frame="open" src="assets/nort-ia/avatar-open.png" width="240" height="240" alt="" decoding="async">
                   <img class="ai-avatar-frame" data-frame="closed" src="assets/nort-ia/avatar-closed.png" width="240" height="240" alt="" decoding="async">
@@ -2578,6 +2653,7 @@
             </div>
             <div class="ai-note">
               <span class="ai-avatar" aria-hidden="true">
+                <span class="ai-avatar-charge"></span>
                 <span class="ai-avatar-float">
                   <img class="ai-avatar-frame" data-frame="open" src="assets/nort-ia/avatar-open.png" width="240" height="240" alt="" decoding="async">
                   <img class="ai-avatar-frame" data-frame="closed" src="assets/nort-ia/avatar-closed.png" width="240" height="240" alt="" decoding="async">
@@ -2603,6 +2679,7 @@
             </div>
             <div class="ai-note">
               <span class="ai-avatar" aria-hidden="true">
+                <span class="ai-avatar-charge"></span>
                 <span class="ai-avatar-float">
                   <img class="ai-avatar-frame" data-frame="open" src="assets/nort-ia/avatar-open.png" width="240" height="240" alt="" decoding="async">
                   <img class="ai-avatar-frame" data-frame="closed" src="assets/nort-ia/avatar-closed.png" width="240" height="240" alt="" decoding="async">
@@ -2809,6 +2886,19 @@
   (function () {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    var growOverlay = document.getElementById('nortGrowOverlay');
+    var growBackdrop = document.getElementById('nortGrowBackdrop');
+    function showGrow() {
+      if (!growOverlay) return;
+      growOverlay.classList.add('is-visible');
+      if (growBackdrop) growBackdrop.classList.add('is-visible');
+    }
+    function hideGrow() {
+      if (!growOverlay) return;
+      growOverlay.classList.remove('is-visible');
+      if (growBackdrop) growBackdrop.classList.remove('is-visible');
+    }
+
     function initAvatar(avatar) {
       var frames = {
         open: avatar.querySelector('[data-frame="open"]'),
@@ -2838,9 +2928,34 @@
         pending.push(setTimeout(function () { show('open'); }, 220));
         pending.push(setTimeout(function () { avatar.classList.remove('is-blinking'); }, 420));
       }
+
+      var HOLD_MS = 700;
+      var holdTimer = null;
+      var charging = false;
+      var grown = false;
+      function startHold() {
+        charging = true;
+        avatar.classList.add('is-charging');
+        holdTimer = setTimeout(function () {
+          avatar.classList.remove('is-charging');
+          charging = false;
+          grown = true;
+          showGrow();
+        }, HOLD_MS);
+      }
+      function endHold(quickTapBlinks) {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        avatar.classList.remove('is-charging');
+        if (grown) { hideGrow(); grown = false; }
+        else if (charging && quickTapBlinks) blink();
+        charging = false;
+      }
+
       var target = avatar.closest('.ai-note, .nort-chat-trigger') || avatar;
       target.addEventListener('mouseenter', blink);
-      target.addEventListener('click', blink);
+      target.addEventListener('pointerdown', startHold);
+      target.addEventListener('pointerup', function () { endHold(true); });
+      target.addEventListener('pointerleave', function () { endHold(false); });
       avatar._nortBlink = blink;
     }
 
@@ -3495,6 +3610,7 @@
         <span hidden id="nortChatFallbackCta" data-i18n="faq.chat.fallbackCta">Falar no WhatsApp</span>
         <button class="nort-chat-trigger" type="button" id="nortChatTrigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="nortChatPanel">
           <span class="ai-avatar" aria-hidden="true">
+            <span class="ai-avatar-charge"></span>
             <span class="ai-avatar-float">
               <img class="ai-avatar-frame" data-frame="open" src="assets/nort-ia/avatar-open.png" width="240" height="240" alt="" decoding="async">
               <img class="ai-avatar-frame" data-frame="closed" src="assets/nort-ia/avatar-closed.png" width="240" height="240" alt="" decoding="async">
@@ -3509,6 +3625,7 @@
         <div class="nort-chat-panel" id="nortChatPanel" role="dialog" aria-modal="false" aria-labelledby="nortChatTitle">
           <div class="nort-chat-head">
             <span class="ai-avatar" aria-hidden="true">
+              <span class="ai-avatar-charge"></span>
               <span class="ai-avatar-float">
                 <img class="ai-avatar-frame" data-frame="open" src="assets/nort-ia/avatar-open.png" width="240" height="240" alt="" decoding="async">
                 <img class="ai-avatar-frame" data-frame="closed" src="assets/nort-ia/avatar-closed.png" width="240" height="240" alt="" decoding="async">
@@ -3729,6 +3846,44 @@
     });
     closeBtn.addEventListener('click', closeChat);
     backdrop.addEventListener('click', closeChat);
+    suggestionsEl.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        body.scrollTop += e.deltaY;
+      }
+    }, { passive: false });
+
+    (function () {
+      var EDGE_ZONE = 0.28;
+      var MAX_SPEED = 3.2;
+      var dir = 0;
+      var speed = 0;
+      var raf = null;
+      function loop() {
+        if (dir !== 0) {
+          suggestionsEl.scrollLeft += dir * speed;
+          raf = requestAnimationFrame(loop);
+        } else {
+          raf = null;
+        }
+      }
+      suggestionsEl.addEventListener('pointermove', function (e) {
+        var rect = suggestionsEl.getBoundingClientRect();
+        if (!rect.width) return;
+        var relX = (e.clientX - rect.left) / rect.width;
+        if (relX < EDGE_ZONE) {
+          dir = -1;
+          speed = MAX_SPEED * (1 - relX / EDGE_ZONE);
+        } else if (relX > 1 - EDGE_ZONE) {
+          dir = 1;
+          speed = MAX_SPEED * ((relX - (1 - EDGE_ZONE)) / EDGE_ZONE);
+        } else {
+          dir = 0;
+        }
+        if (dir !== 0 && !raf) raf = requestAnimationFrame(loop);
+      });
+      suggestionsEl.addEventListener('pointerleave', function () { dir = 0; });
+    })();
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var text = input.value;
@@ -4916,6 +5071,12 @@
   window.NortLenis = lenis;
 })();
 </script>
+
+<div class="nort-grow-backdrop" id="nortGrowBackdrop" aria-hidden="true"></div>
+<div class="nort-grow-overlay" id="nortGrowOverlay" aria-hidden="true">
+  <span class="nort-grow-half nort-grow-half-top"></span>
+  <span class="nort-grow-half nort-grow-half-bottom"></span>
+</div>
 
 </body>
 </html>
